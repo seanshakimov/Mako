@@ -1,0 +1,10 @@
+{
+  "name": "mako",
+  "private": true,
+  "type": "module",
+  "description": "Mako: a voice assistant you can simply talk to.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  }
+}

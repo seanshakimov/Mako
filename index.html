@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Mako is a voice assistant you can simply talk to. Tap once, speak, pause, and she answers out loud.">
+<meta property="og:title" content="Mako">
+<meta property="og:description" content="A voice assistant you can simply talk to.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 14c4-1 7-5 9-11 1 4 2 7 4 9l7-2-3 4 3 4-7-2c-3 2-8 2-13-2z' fill='%231f45ff'/%3E%3C/svg%3E">
+<title>Mako</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE product site, calm and exact: a real tool people can try on the spot
+   IDEA the mako shark: cobalt back, white belly, fast and quiet; the site is mostly white with one cobalt
+   PICTURE the live demo itself, full width under the headline: waveform, transcript, controls
+   COLOUR white ground, ink #0b0c0f, cobalt #1f45ff leading, hairlines; night is #08090b with the same cobalt lifted
+   TYPE Mona Sans 600 tight for headings, Mona Sans text, DM Mono only for readouts inside the product
+   LAYOUT laptop: nav, headline left with lede and actions right, demo full width beneath; phone: stacked, demo inside the first scroll */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08090b);--raise:light-dark(#fafafa,#0e1013);--sunk:light-dark(#f4f4f5,#131519);
+--ink:light-dark(#0b0c0f,#f3f4f6);--mute:light-dark(#5f6168,#9a9ea8);--faint:light-dark(#8b8d94,#6c707a);
+--line:light-dark(#e7e7ea,#1f2228);--line-strong:light-dark(#cfd0d5,#33373f);
+--accent:light-dark(#1f45ff,#5b7bff);--accent-soft:light-dark(#eef1ff,#141a33);--on-accent:#ffffff;
+--ok:light-dark(#18794e,#4cc38a);--bad:light-dark(#c8341f,#ff7a66);--warn:light-dark(#a35b00,#f1a73a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Mona Sans",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:17px;letter-spacing:-.01em;line-height:1.3}
+p{margin:0}
+.lede{color:var(--mute);font-size:17px;max-width:34em}
+kbd{font:500 12.5px "DM Mono",ui-monospace,monospace;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--bg);color:var(--ink)}
+button,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+.brand svg{width:22px;height:22px;color:var(--accent)}
+.links{display:flex;gap:22px;font-size:14.5px;color:var(--mute)}
+.links a{text-decoration:none}.links a:hover{color:var(--ink)}
+.nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:9px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);font-weight:500;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.pri:hover{background:color-mix(in srgb,var(--ink) 85%,var(--accent))}
+.btn kbd{background:transparent;color:inherit;border-color:color-mix(in srgb,currentColor 35%,transparent)}
+.btn svg{width:16px;height:16px}
+
+/* hero */
+.hero{padding-block:clamp(48px,7vw,96px) clamp(28px,3.5vw,44px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.hero h1{font-size:clamp(40px,5.6vw,72px);letter-spacing:-.035em;line-height:1}
+.hero .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+/* the product */
+.demo-band{padding-bottom:clamp(56px,8vw,112px)}
+.app{border:1px solid var(--line-strong);border-radius:14px;background:var(--bg);overflow:hidden;box-shadow:0 1px 0 var(--line),0 24px 48px -32px color-mix(in srgb,var(--ink) 30%,transparent)}
+.bar{display:flex;align-items:center;gap:12px;height:46px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--raise);font-size:14px}
+.bar b{font-weight:600}
+.state{display:inline-flex;align-items:center;gap:7px;color:var(--accent);font-weight:500}
+.state::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.state.idle{color:var(--faint)}
+.bar .sp{flex:1}
+.qm{width:30px;height:30px;border-radius:7px;border:1px solid var(--line-strong);background:var(--bg);cursor:pointer;font-weight:600}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:560px}
+.stage{display:flex;flex-direction:column;gap:14px;padding:22px;border-right:1px solid var(--line)}
+[hidden]{display:none!important}
+option[hidden]{display:none}
+.banner{border:1px solid var(--line-strong);background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:14.5px;display:grid;gap:6px}
+.banner .url{font:13px "DM Mono",monospace;overflow-wrap:anywhere}
+.help{border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14.5px;background:var(--raise)}
+.help h2{font-size:15px;letter-spacing:-.01em;margin:10px 0 4px}.help h2:first-child{margin-top:0}
+.help ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.fig{position:relative;height:170px;border:1px solid var(--line);border-radius:10px;background:var(--raise);cursor:pointer}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.live{min-height:24px;font-size:17px;line-height:1.4}
+.live .w{color:var(--faint)}
+.live .p{color:var(--mute)}
+.talkrow{display:flex;gap:8px}
+.talk{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:10px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:16px;cursor:pointer}
+.talk svg{width:19px;height:19px}
+.talk.live{background:var(--ink);color:var(--bg)}
+.talk.wait{box-shadow:inset 0 0 0 2px var(--ink)}
+.talk:disabled{opacity:.5;cursor:default}
+.halt{min-height:52px;padding:0 16px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);font-weight:500;cursor:pointer}
+.opts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px;color:var(--mute)}
+.sw{display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink)}
+.sw input{appearance:none;width:34px;height:20px;border-radius:20px;background:var(--line-strong);position:relative;cursor:pointer;margin:0;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked{background:var(--accent)}.sw input:checked::after{transform:translateX(14px)}
+.vpick{display:flex;align-items:center;gap:7px}
+select{font-size:14.5px;background:var(--bg);border:1px solid var(--line-strong);border-radius:8px;padding:6px 8px;min-height:36px;color:var(--ink)}
+.mictest{border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.mtrow{display:flex;align-items:center;gap:10px}
+.mtrow span:nth-child(2){flex:1}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line-strong);flex:none}
+.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}.dot.run{background:var(--warn)}
+.mtbtn{font-size:13.5px;font-weight:500;border:1px solid var(--line-strong);background:var(--bg);border-radius:8px;padding:6px 10px;min-height:34px;cursor:pointer}
+.mtbtn:disabled{opacity:.5;cursor:default}
+.meter{display:flex;gap:2px;align-items:flex-end;height:16px;margin-top:8px}
+.meter i{flex:1;background:var(--line);border-radius:1px;height:15%;transition:height .12s}
+.meter.on i{background:var(--accent)}
+.mtsay{margin-top:6px;color:var(--mute)}.mtsay b{color:var(--ink);font-weight:600}
+.hint{font-size:13.5px;color:var(--faint);margin-top:auto}
+.chat{display:flex;flex-direction:column;min-height:0;background:var(--raise)}
+.log{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:12px;max-height:520px;min-height:300px}
+.msg{max-width:86%;padding:10px 14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px;line-height:1.5}
+.j{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.u{align-self:flex-end;background:var(--ink);color:var(--bg)}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--accent);margin-bottom:2px}
+.hear{font-size:12.5px;font-weight:500;border:1px solid var(--line);background:transparent;border-radius:6px;padding:1px 7px;cursor:pointer;color:var(--mute)}
+.note{align-self:center;font-size:13px;color:var(--faint);text-align:center;max-width:90%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 22px 12px}
+.chip{font-size:13.5px;border:1px solid var(--line-strong);background:var(--bg);border-radius:8px;padding:6px 11px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);align-items:flex-end;background:var(--bg)}
+textarea{flex:1;font-size:16px;line-height:1.4;background:var(--bg);border:1px solid var(--line-strong);border-radius:9px;padding:9px 12px;resize:none;max-height:140px}
+.ic{width:42px;height:42px;flex:none;border-radius:9px;border:1px solid var(--line-strong);background:var(--bg);cursor:pointer;display:grid;place-items:center}
+.ic svg{width:18px;height:18px}
+.ic.on{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line-strong))}
+.send{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.send:disabled{opacity:.4;cursor:default}
+.foot{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;min-height:38px;padding:8px 14px;border-top:1px solid var(--line);font:12.5px "DM Mono",ui-monospace,monospace;color:var(--faint)}
+.foot .sp{flex:1}
+.stat b{color:var(--ink);font-weight:500}
+.stat:not(.has) b{color:var(--faint)}
+
+/* sections */
+.sec{padding-block:clamp(56px,8vw,104px);border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.tl{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.track{position:relative;display:grid;grid-template-columns:3.2fr .9fr .7fr 3fr;height:58px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.track>div{display:flex;align-items:center;padding:0 12px;font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden}
+.t-you{background:var(--sunk)}
+.t-gap{background:repeating-linear-gradient(135deg,var(--bg) 0 6px,var(--sunk) 6px 7px);color:var(--mute)}
+.t-think{background:var(--accent-soft);color:var(--accent)}
+.t-her{background:var(--accent);color:var(--on-accent)}
+.ticks{display:grid;grid-template-columns:3.2fr .9fr .7fr 3fr;font:12.5px "DM Mono",monospace;color:var(--faint);margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px}
+.steps p{color:var(--mute);margin-top:6px;font-size:15.5px}
+.asks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.ask{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:17px;cursor:pointer}
+.ask:nth-child(odd){margin-right:20px}.ask:nth-child(even){margin-left:20px}
+.ask span{color:var(--faint);font-size:14px;white-space:nowrap}
+.ask:hover{color:var(--accent)}.ask:hover span{color:var(--accent)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:13.5px}
+td:first-child{font-weight:500;white-space:nowrap}
+.spec td:last-child{color:var(--mute)}
+.y{color:var(--ok)}.n{color:var(--faint)}
+.close{padding-block:clamp(64px,9vw,120px);border-top:1px solid var(--line)}
+.close .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.close h2{font-size:clamp(32px,4.4vw,56px);max-width:13em}
+footer{border-top:1px solid var(--line);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer .sp{flex:1}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+
+@media(max-width:900px){.cols{grid-template-columns:1fr}.stage{border-right:0;border-bottom:1px solid var(--line)}.log{max-height:420px}.hero .wrap,.head,.split{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+@media(max-width:720px){.links{display:none}.asks{grid-template-columns:1fr}.ask:nth-child(n){margin:0}.track,.ticks{grid-template-columns:2.4fr 1.2fr 1fr 2.4fr}.track>div{font-size:12px;padding:0 8px}}
+@media(max-width:600px){.nav .btn:not(.pri){display:none}.stage,.log{padding:16px}.chips{padding:0 16px 10px}.fig{height:120px}.hint{display:none}table{font-size:14px}.t-gap span,.t-think span{display:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 14c4-1 7-5 9-11 1 4 2 7 4 9l7-2-3 4 3 4-7-2c-3 2-8 2-13-2z" fill="currentColor"/></svg>Mako</a>
+    <nav class="links"><a href="#try">Try it</a><a href="#how">How it works</a><a href="#details">Details</a><a href="#support">Browsers</a></nav>
+    <span class="sp"></span>
+    <a class="btn gh" href="https://github.com/seanshakimov/Mako">GitHub</a>
+    <a class="btn pri" href="#try" data-talk>Talk to Mako</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>A voice assistant you can simply talk to.</h1>
+    <div>
+      <p class="lede">Tap once, say what you need, and pause. Mako answers out loud while she's still thinking, and you can cut her off mid-sentence the way you would a friend.</p>
+      <div class="act">
+        <a class="btn pri" href="#try" data-talk><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Start talking</a>
+        <a class="btn" href="#how">How it works</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demo-band" id="try">
+  <div class="wrap">
+    <div class="app" id="demo">
+      <div class="bar"><b>Mako</b><span class="state idle" id="state" role="status">Ready</span><span class="sp"></span><button type="button" class="qm" id="qm" aria-label="Help and keyboard shortcuts" aria-expanded="false" title="Help (?)">?</button></div>
+      <div class="cols">
+        <div class="stage">
+          <div class="banner" id="banner" hidden></div>
+          <div class="help" id="help" hidden>
+            <h2>Talking to Mako</h2>
+            <ul>
+              <li>Tap <b>Tap to talk</b>, speak, then pause. She replies after a short pause of about a second or less.</li>
+              <li>With <b>Conversation mode</b> on, it's your turn again after she answers. Tap the panel or press <kbd>Space</kbd>.</li>
+              <li>Tap while she's speaking or thinking to interrupt.</li>
+              <li>Say <b>"never mind"</b> to drop a question, or <b>"goodbye"</b> to end the conversation.</li>
+            </ul>
+            <h2>Keyboard</h2>
+            <ul>
+              <li><kbd>Space</kbd> start talking, or finish now</li>
+              <li><kbd>Esc</kbd> cancel listening, cancel a reply, or stop speaking</li>
+              <li><kbd>Enter</kbd> send typed text</li>
+              <li><kbd>?</kbd> show or hide this help</li>
+            </ul>
+            <h2>What she can't do</h2>
+            <p>Mako can't see your calendar, email or the live web, and she'll say so.</p>
+          </div>
+          <div class="fig" id="fig"><canvas id="orb" aria-label="Mako's voice activity. Tap to talk."></canvas></div>
+          <div class="live" id="live" aria-live="polite"></div>
+          <div class="talkrow">
+            <button type="button" class="talk" id="talk" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="talkLbl">Preparing microphone…</span></button>
+            <button type="button" class="halt" id="halt" hidden>Stop</button>
+          </div>
+          <div class="opts">
+            <label class="sw" title="After Mako answers, it's your turn to speak again"><input type="checkbox" id="convo" checked> Conversation mode</label>
+            <label class="vpick">Voice <select id="voice"><option value="rounded">Rounded</option><option value="buttery">Buttery</option><option value="airy">Airy</option><option value="glassy">Glassy</option></select></label>
+            <label class="vpick">Speed <select id="speed"><option value="1">Relaxed</option><option value="1.12" selected>Natural</option><option value="1.25">Quick</option><option value="1.4">Fast</option></select></label>
+          </div>
+          <div class="mictest" id="mt">
+            <div class="mtrow"><span class="dot" id="mtDot"></span><span id="mtStatus">Microphone not tested yet</span><button type="button" class="mtbtn" id="mtBtn" disabled>Test microphone</button></div>
+            <div class="meter" id="meter" aria-hidden="true"></div>
+            <p class="mtsay" id="mtSay" hidden></p>
+          </div>
+          <p class="hint" id="hint">Press <kbd>Space</kbd> or tap the button, speak, then pause. Press <kbd>?</kbd> for help.</p>
+        </div>
+        <div class="chat">
+          <div class="log" id="log"></div>
+          <div class="chips" id="chips"></div>
+          <form id="f">
+            <button type="button" class="ic" id="mic" title="Speak to Mako" aria-label="Speak to Mako" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+            <textarea id="q" rows="1" placeholder="Or type to Mako…" aria-label="Message"></textarea>
+            <button type="button" class="ic on" id="spk" title="Voice replies on" aria-label="Voice replies" aria-pressed="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+            <button class="ic send" id="go" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </form>
+        </div>
+      </div>
+      <div class="foot"><span class="stat">Last reply began <b id="lat">–</b> after your last word</span><span class="sp"></span><span>Replies by Claude</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>Built around the pause, not the button.</h2>
+      <p class="lede">Most voice tools wait for you to finish, then wait for the whole answer, then read it out. Mako overlaps those steps so a turn feels like conversation.</p>
+    </div>
+    <div class="tl">
+      <div>
+        <div class="track" role="img" aria-label="One turn: you speak, a 0.65 second pause, Mako's first words are written, then she speaks while the rest is still being written.">
+          <div class="t-you">You speak</div><div class="t-gap"><span>Pause</span></div><div class="t-think"><span>First words</span></div><div class="t-her">Mako speaks, rest still writing</div>
+        </div>
+        <div class="ticks"><span>0s</span><span>you stop</span><span>+0.65s</span><span>voice starts</span></div>
+      </div>
+      <div class="steps">
+        <div><h3>She knows when you're done</h3><p>About two thirds of a second of quiet ends your turn. No push-to-talk, no wake word.</p></div>
+        <div><h3>She starts before she's finished</h3><p>The first sentence is spoken the moment it's written; the rest follows while she talks.</p></div>
+        <div><h3>You can always cut in</h3><p>Tap, press Space or start talking again and she stops mid-word, then listens.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head">
+      <h2>Things people ask her first.</h2>
+      <p class="lede">Each one goes straight into the demo above. Ask it out loud instead to hear how quickly she picks up.</p>
+    </div>
+    <div class="asks">
+      <button type="button" class="ask" data-ask="I've got four hours free this afternoon. Help me plan it.">I've got four hours free this afternoon. Help me plan it. <span>Plan</span></button>
+      <button type="button" class="ask" data-ask="Explain how noise-cancelling headphones work, simply.">Explain how noise-cancelling headphones work, simply. <span>Explain</span></button>
+      <button type="button" class="ask" data-ask="Help me say no to a meeting without sounding rude.">Help me say no to a meeting without sounding rude. <span>Write</span></button>
+      <button type="button" class="ask" data-ask="Quiz me on world capitals, one at a time.">Quiz me on world capitals, one at a time. <span>Practise</span></button>
+      <button type="button" class="ask" data-ask="What's a good dinner I can make in twenty minutes?">What's a good dinner I can make in twenty minutes? <span>Cook</span></button>
+      <button type="button" class="ask" data-ask="I can't decide between two job offers. Talk it through with me.">I can't decide between two job offers. Talk it through with me. <span>Think</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="details">
+  <div class="wrap split">
+    <div>
+      <h2>The details.</h2>
+      <p class="lede" style="margin-top:14px">Everything you can change, and what happens to what you say.</p>
+      <div class="scroll" style="margin-top:28px">
+        <table class="spec">
+          <tr><td>Voices</td><td>Rounded, Buttery, Airy, Glassy</td></tr>
+          <tr><td>Speed</td><td>Relaxed 1×, Natural 1.12×, Quick 1.25×, Fast 1.4×</td></tr>
+          <tr><td>Conversation mode</td><td>Your turn comes back after every answer until you say goodbye</td></tr>
+          <tr><td>Interrupting</td><td>Tap, Space, or the Stop button</td></tr>
+          <tr><td>Replies</td><td>Written by Claude, kept short and conversational when you're speaking</td></tr>
+          <tr><td>Your data</td><td id="dataRow">Runs in your own claude.ai session. Only your voice and speed settings are saved, in this browser</td></tr>
+        </table>
+      </div>
+    </div>
+    <div id="support">
+      <h2>Where it works.</h2>
+      <p class="lede" style="margin-top:14px">Talking and listening depend on the browser. Typing works everywhere.</p>
+      <div class="scroll" style="margin-top:28px">
+        <table>
+          <thead><tr><th>Where</th><th>Talk to her</th><th>Hear her</th><th>Type</th></tr></thead>
+          <tbody id="supWeb">
+            <tr><td>Chrome, Edge, Arc</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+            <tr><td>Safari on Mac and iPhone</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+            <tr><td>Chrome on Android</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+            <tr><td>Firefox, Brave</td><td class="n">No</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+          </tbody>
+          <tbody id="supClaude">
+            <tr><td>Chrome, Edge, Arc, Brave</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+            <tr><td>Claude desktop app</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+            <tr><td>Safari</td><td class="n">No</td><td class="n">No</td><td class="y">Yes</td></tr>
+            <tr><td>Firefox</td><td class="n">No</td><td class="n">Not reliably</td><td class="y">Yes</td></tr>
+            <tr><td>Claude mobile apps</td><td class="n">No</td><td class="n">No</td><td class="y">Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <h2>Say hello. She's listening as soon as you tap.</h2>
+    <a class="btn pri" href="#try" data-talk>Talk to Mako</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 14c4-1 7-5 9-11 1 4 2 7 4 9l7-2-3 4 3 4-7-2c-3 2-8 2-13-2z" fill="currentColor"/></svg>Mako</a>
+    <span>A voice assistant built on Claude.</span>
+    <span class="sp"></span>
+    <a href="#how">How it works</a><a href="#support">Browsers</a><a href="https://github.com/seanshakimov/Mako">GitHub</a>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const log=$('log'),q=$('q'),go=$('go'),mic=$('mic'),spk=$('spk'),stateEl=$('state'),cv=$('orb'),fig=$('fig'),talk=$('talk'),talkLbl=$('talkLbl'),halt=$('halt'),liveEl=$('live'),hint=$('hint'),convoEl=$('convo'),voiceSel=$('voice'),speedSel=$('speed'),banner=$('banner');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SELF_URL=window.claude&&window.claude.use?'https://claude.ai/artifact/KA73AYchzceDzN1AFcya6T':location.href.split('#')[0];
+const PERSONA="You are Mako, the person's personal assistant: a warm, quick, grounded woman in her late twenties with a dry, playful sense of humour. You talk like a real human friend who happens to be brilliant at getting things done, never like a customer-service script or an AI. Use everyday contractions and casual phrasing (yeah, right, honestly, fair enough, no worries), react naturally to what they say before answering, vary your sentence length, and get straight to the point. Never open with filler like 'Certainly', 'Great question', 'Of course' or 'As an AI', and never say you are an AI or language model unless asked directly. You are an original character, not any assistant from films or comics, and never quote them. Speak in plain conversational sentences suited to being read aloud: no markdown, no bullet symbols, no headings, no emoji. Keep answers under 110 words unless the person asks for more detail. Never use gendered forms of address (no sir, madam, miss); you may call the person by name if they give it. If you lack live data (weather, news, their calendar), say so briefly and offer what you can.";
+const VOICE_NOTE=" The person is talking to you by voice and your reply will be read aloud, so talk exactly like a person on a phone call: open with a short natural first sentence (a quick reaction or the direct answer) so you can start speaking at once, then usually one or two more short sentences, contractions, natural rhythm, and no reading out lists or long explanations unless asked. Ask a quick follow-up only when it genuinely helps. Their words come from speech recognition and may contain small mistakes; infer what they meant. Your name is Mako; speech recognition may write it as Maco, Macko, Mako's, Mocha, Mago or Marco when they are addressing you.";
+// timings for listening (ms)
+const PAUSE_MS=650, PARTIAL_PAUSE_MS=1100, NOSPEECH_LOOP_MS=9000, NOSPEECH_MS=20000, WAIT_MS=120000;
+
+// remembered settings (per viewer, best effort)
+const store={get(){try{return JSON.parse((localStorage.getItem('mako.settings')||localStorage.getItem('jeffrey.settings'))||'{}')||{}}catch(e){return {}}},set(o){try{localStorage.setItem('mako.settings',JSON.stringify(o))}catch(e){}}};
+const saved=store.get();
+let voiceOn=saved.voiceOn!==false, convoOn=saved.convo!==false;
+if(['rounded','buttery','airy','glassy'].includes(saved.voice)) voiceSel.value=saved.voice;
+if(['1','1.12','1.25','1.4'].includes(saved.speed)) speedSel.value=saved.speed;
+convoEl.checked=convoOn;
+let tipShown=!!saved.tip;
+function persist(){store.set({voice:voiceSel.value,speed:speedSel.value,voiceOn,convo:convoOn,tip:tipShown})}
+
+let msgs=[], sample=null, tts=null, dict=null, dictKind='', ready=false;
+let mode='idle';      // idle | listening | thinking | speaking | waiting (conversation mode: your turn)
+let gen=0;            // bumps whenever the current turn is superseded (barge-in, cancel, new question)
+let ctl=null;         // AbortController of the reply being written
+let loop=false;       // a hands-free conversation is under way
+let endAfter=false;   // the person said goodbye: end the conversation after this reply
+let autoOk=null;      // can listening restart without a tap? null = not yet known
+let waitTimer=null;
+let turnT0=0;          // time of the last word heard in a spoken turn
+const latEl=$('lat');
+function showLat(ms){if(!latEl)return;latEl.textContent=(ms/1000).toFixed(1)+'s';latEl.closest('.stat').classList.add('has')}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function scroll(){log.scrollTop=log.scrollHeight}
+function add(role,text){const d=document.createElement('div');d.className='msg '+(role==='user'?'u':'j');let w=null;if(role!=='user'){w=document.createElement('span');w.className='who';w.textContent='Mako';d.append(w)}const t=document.createElement('span');t.textContent=text;d.append(t);log.append(d);scroll();t.who=w;return t}
+function hearBtn(t,text){if(!t.who||t.hb)return;const b=document.createElement('button');b.type='button';b.className='hear';b.textContent='▶ Hear';b.setAttribute('aria-label','Hear this reply');b.hidden=!tts;b.addEventListener('click',()=>replay(text));t.who.append(b);t.hb=b}
+let lastNote='';
+function note(text){if(text===lastNote)return;lastNote=text;const d=document.createElement('div');d.className='note';d.setAttribute('role','status');d.textContent=text;log.append(d);scroll()}
+
+const LABEL={idle:'Ready',listening:'Listening…',thinking:'Thinking…',speaking:'Speaking…',waiting:'Your turn'};
+let dictPhase='';     // starting | listening | finishing while our dictation is live
+function setMode(m){mode=m;if(m!=='waiting')clearTimeout(waitTimer);render()}
+function render(){
+  stateEl.textContent=LABEL[mode];stateEl.className='state'+(mode==='idle'?' idle':'');
+  const live=mode==='listening';
+  talk.classList.toggle('live',live);talk.classList.toggle('wait',mode==='waiting');mic.classList.toggle('on',live);
+  if(dict){talk.disabled=false;
+    talkLbl.textContent=live?(dictPhase==='starting'?'Opening the microphone…':dictPhase==='finishing'?'Got it…':'Listening… pause when done')
+      :mode==='thinking'||mode==='speaking'?'Tap to interrupt':mode==='waiting'?'Your turn: tap to speak':'Tap to talk';}
+  const h={listening:'Cancel',thinking:'Cancel reply',speaking:'Stop speaking',waiting:'End conversation'}[mode];
+  halt.hidden=!h;if(h)halt.textContent=h;
+  go.disabled=mode==='thinking';
+  if(live)showLive();
+  else if(mode==='waiting')liveEl.innerHTML='<span class="w">Your turn. Tap the panel or press <kbd>Space</kbd> to reply.</span>';
+  else liveEl.textContent='';
+}
+
+// opening
+note('Example exchange');
+add('user','Mako, what should I tackle first this morning?');
+add('mako','Honestly? The thing you\'ve been dodging since Thursday. Give it twenty minutes before your inbox gets you, and the rest of the day gets a lot easier. Want me to break it into steps?');
+note('Your conversation starts below');
+const hr=new Date().getHours();
+const GREET=`Good ${hr>=5&&hr<12?'morning':hr>=12&&hr<18?'afternoon':'evening'}. Mako here. What's on your mind?`;
+const greetEl=add('mako',GREET);
+
+const CHIPS=['Plan my day in three steps','Explain black holes simply','Help me reply to a tricky text','Tell me something interesting'];
+document.querySelectorAll('[data-ask]').forEach(b=>b.addEventListener('click',()=>{$('demo').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});ask(b.dataset.ask)}));
+document.querySelectorAll('[data-talk]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();$('demo').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});if(dict&&mode!=='listening')listen();else if(!dict)q.focus()}));
+$('chips').innerHTML=CHIPS.map(c=>`<button type="button" class="chip">${esc(c)}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){b.blur();ask(b.textContent)}});
+
+function buildConvo(voice){
+  let c=msgs.slice(-16);while(c.length&&c[0].role!=='user')c=c.slice(1);
+  c=c.map(m=>({role:m.role,content:m.content}));
+  const now=new Date();
+  const ctx=`Today is ${now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, local time ${now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}.`;
+  c[0]={role:'user',content:PERSONA+(voice?VOICE_NOTE:'')+' '+ctx+"\n\nConversation begins.\n\n"+c[0].content};
+  return c;
+}
+
+function interrupt(){turnT0=0;gen++;if(ctl){try{ctl.abort()}catch(e){}ctl=null}stopSpeech();clearTimeout(waitTimer)}
+function stopSpeech(){if(!tts)return;try{const p=tts.stop();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+
+async function ask(text,opts={}){
+  text=String(text||'').trim();if(!text||mode==='thinking')return;
+  if(mode==='listening')cancelListening();
+  if(!opts.voice){loop=false;endAfter=false}
+  const t0=turnT0;interrupt();turnT0=opts.voice?t0:0;const my=gen;
+  q.value='';fit();
+  add('user',text);msgs.push({role:'user',content:text});
+  const out=add('mako','…');setMode('thinking');
+  let reply='',ok=true,early=null;
+  // start speaking the first sentence while the rest is still being written
+  const onText=({text})=>{
+    if(my!==gen)return;out.textContent=text||'…';scroll();
+    if(early||!voiceOn||!tts)return;
+    const t=String(text||'').replace(/^\s+/,''),cut=firstCut(t);if(!cut)return;
+    early={cut,code:null};setMode('speaking');
+    const first=t.slice(0,cut).trim();
+    early.p=Promise.resolve().then(()=>tts.speak(first,speakOpts()).catch(async e=>{if(e&&e.code==='busy'){await new Promise(r=>setTimeout(r,250));if(my!==gen)throw{code:'stopped'};return tts.speak(first,speakOpts())}throw e})).then(()=>{},e=>{early.code=(e&&e.code)||'error'});
+  };
+  if(!sample){reply="My apologies. I can't reach my thoughts from this view, so I'm unable to answer just now. Open me on claude.ai while signed in and I'll be right with you.";ok=false}
+  else{
+    const c=ctl=new AbortController();
+    try{
+      const r=await sample(buildConvo(opts.voice),opts.voice?{cache:false,signal:c.signal,onText,modelTier:'quick'}:{cache:false,signal:c.signal,onText});
+      reply=(r&&r.text||'').trim()||"I'm afraid words failed me there. Could you ask again?";
+    }catch(e){
+      const code=e&&e.code;
+      if(ctl===c)ctl=null;
+      if(code==='cancelled'){
+        const part=(e&&e.text||'').trim();
+        if(part){out.textContent=part+' …';msgs.push({role:'assistant',content:part})}else{out.textContent='(Reply cancelled.)';msgs.pop()}
+        if(my===gen){loop=false;endAfter=false;setMode('idle')}
+        return;
+      }
+      ok=false;if(early&&my===gen){stopSpeech();early=null}
+      reply=code==='rate_limited'?"I need a brief moment to collect myself. Please try again shortly.":
+            code==='not_granted'?"I wasn't given permission to think on your behalf here. You can allow it from this page's Permissions menu.":
+            "Something went amiss on my end. Do try once more.";
+    }
+    if(ctl===c)ctl=null;
+  }
+  out.textContent=reply;scroll();
+  if(ok){msgs.push({role:'assistant',content:reply});hearBtn(out,reply)}else msgs.pop();
+  if(my!==gen)return;                       // superseded while thinking
+  if(early){
+    const rest=reply.slice(early.cut).trim();let p2=null;
+    await Promise.resolve();                 // let a quick rejection of the first part land
+    if(!early.code&&rest&&voiceOn&&tts)p2=(tts.add?Promise.resolve().then(()=>tts.add(chunks(rest),speakOpts())):early.p.then(()=>{if(early.code)throw{code:early.code};return tts.speak(chunks(rest),speakOpts())})).then(()=>null,e=>(e&&e.code)||'error');
+    await early.p;const c2=p2?await p2:null;
+    if(my!==gen)return;
+    if(early.code&&early.code!=='stopped'){if(voiceOn&&tts){setMode('speaking');await say(reply);if(my!==gen)return}}  // first part failed: say it all the usual way
+    else if(c2&&c2!=='stopped')speakNote(c2);
+  }else if(voiceOn&&tts){setMode('speaking');await say(reply);if(my!==gen)return}
+  afterTurn(ok);
+}
+function afterTurn(ok){
+  if(loop&&convoOn&&dict&&ok&&!endAfter){nextTurn();return}
+  if(loop&&endAfter)note('Conversation ended. Tap to talk whenever you need me.');
+  loop=false;endAfter=false;setMode('idle');
+}
+function nextTurn(){
+  if(autoOk!==false&&dictKind==='native'){listenAuto=true;beginDictation()}  // the browser's own recogniser may restart by itself
+  else toWaiting();
+}
+function toWaiting(){
+  if(!tipShown){tipShown=true;persist();note('Conversation mode: your browser needs one tap per turn before the microphone opens. When it\'s your turn, tap the panel or press Space. Say "goodbye" or tap End conversation to finish.')}
+  setMode('waiting');clearTimeout(waitTimer);waitTimer=setTimeout(()=>{if(mode==='waiting'){loop=false;setMode('idle');note('Conversation paused. Tap to talk whenever you\'re ready.')}},WAIT_MS)}
+function endConvo(){loop=false;endAfter=false;if(mode==='waiting')setMode('idle')}
+
+// speaking
+let gb=true;
+function chunks(text){
+  text=String(text).trim();if(text.length<=2000)return text;
+  const parts=text.match(/[^.!?\n]+[.!?]*["')\]]*\s*|\n+/g)||[text];const lines=[];let cur='';
+  for(let p of parts){while(p.length>1900){lines.push({text:p.slice(0,1900)});p=p.slice(1900)}
+    if((cur+p).length>1900){if(cur.trim())lines.push({text:cur.trim()});cur=p}else cur+=p}
+  if(cur.trim())lines.push({text:cur.trim()});return lines.slice(0,100);
+}
+function ttsGone(msg){tts=null;voiceOn=false;spk.hidden=true;$('voice').closest('.vpick').hidden=true;document.querySelectorAll('.hear').forEach(b=>b.hidden=true);if(msg)note(msg)}
+async function say(text,quiet){
+  if(!tts||!voiceOn)return 'off';
+  const what=chunks(text),o=speakOpts();
+  let code;
+  for(let attempt=0;attempt<3;attempt++){
+    try{await tts.speak(what,o);return 'ok'}
+    catch(e){code=e&&e.code;
+      if(code==='invalid_argument'&&o.language){gb=false;delete o.language;continue}
+      if(code==='busy'&&attempt<2){await new Promise(r=>setTimeout(r,700));if(mode!=='speaking')return 'stopped';continue}
+      if(code==='stopped')return 'stopped';
+      break}
+  }
+  if(quiet)return code;
+  speakNote(code);
+  return code||'error';
+}
+function speakOpts(){const o={voice:voiceSel.value,rate:parseFloat(speedSel.value)||1.12};if(gb)o.language='en-GB';return o}
+function firstCut(t){if(t.length<6)return 0;const re=/[.!?…]["'”’)\]]*\s+/g;let m;while((m=re.exec(t))){if(m.index>=4)return m.index+m[0].length}
+  if(t.length>=70){const c=/[,;:—–]\s+/g;let k,best=0;while((k=c.exec(t))){if(k.index>=25)best=k.index+k[0].length;if(best)break}if(best)return best}return 0}
+function speakNote(code){
+  if(code==='no_gesture')note('Mako can speak once you have clicked or typed on this page. Press ▶ Hear on a reply to play it.');
+  else if(code==='busy')note('Mako couldn\'t speak just then because the microphone was in use. Press ▶ Hear to play the reply.');
+  else if(code==='rate_limited')note('Mako\'s voice needs a brief rest. Her reply is above in text.');
+  else if(code==='not_granted')ttsGone('Reading aloud is switched off for this page. You can turn it back on from the page\'s Permissions menu.');
+  else if(code==='unavailable')ttsGone('Reading aloud isn\'t available just now, so replies will appear as text.');
+  else note('Mako\'s voice faltered. Her reply is above in text.');
+}
+async function replay(text){
+  if(!tts)return;
+  if(mode==='listening'){cancelListening();await dict.stop().catch(()=>{})}
+  loop=false;endAfter=false;interrupt();const my=gen;
+  setMode('speaking');await say(text);if(my===gen&&mode==='speaking')setMode('idle');
+}
+// spoken greeting: tries the moment the page opens; if the browser insists on a first
+// touch, it plays on the first click or key press that isn't already doing something else
+let greeted=false;
+async function greet(){
+  if(greeted||!tts||!voiceOn||mode!=='idle')return;
+  const my=gen;setMode('speaking');
+  const r=await say(GREET,true);
+  if(my===gen&&mode==='speaking')setMode('idle');
+  if(r==='no_gesture'&&!greeted){
+    hint.textContent='Mako is ready to say hello. Click anywhere or press a key to hear her.';
+    const once=ev=>{if(ev.type==='keydown'&&/^( |Enter|Escape|\?)$/.test(ev.key))return;if(ev.target.closest&&ev.target.closest('button,select,textarea,input,label,a,canvas'))return;
+      document.removeEventListener('pointerdown',once,true);document.removeEventListener('keydown',once,true);resetHint();greet()};
+    document.addEventListener('pointerdown',once,true);document.addEventListener('keydown',once,true);
+  }else greeted=true;
+}
+function resetHint(){hint.innerHTML='Press <kbd>Space</kbd> or tap the button, speak, then pause. Press <kbd>?</kbd> for help.'}
+voiceSel.addEventListener('change',()=>{persist();if(tts&&voiceOn&&mode==='idle'){greeted=true;const my=gen;setMode('speaking');say('How\'s this one? Sound better?').then(()=>{if(my===gen&&mode==='speaking')setMode('idle')})}});
+speedSel.addEventListener('change',()=>{persist();if(tts&&voiceOn&&mode==='idle'){greeted=true;const my=gen;setMode('speaking');say('Right, this is how fast I\'ll talk now. Good?').then(()=>{if(my===gen&&mode==='speaking')setMode('idle')})}});
+convoEl.addEventListener('change',()=>{convoOn=convoEl.checked;persist();if(!convoOn)endConvo()});
+
+$('f').addEventListener('submit',e=>{e.preventDefault();ask(q.value)});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(q.value)}});
+function fit(){q.style.height='auto';q.style.height=Math.min(q.scrollHeight,140)+'px'}
+q.addEventListener('input',fit);
+function setSpk(){spk.classList.toggle('on',voiceOn);spk.setAttribute('aria-pressed',voiceOn);spk.title=voiceOn?'Voice replies on':'Voice replies off'}
+setSpk();
+spk.addEventListener('click',()=>{voiceOn=!voiceOn;setSpk();persist();if(!voiceOn&&mode==='speaking')stopSpeech()});
+
+// listening
+let wantListen=false,listenAuto=false,heard='',partial='',cancelled=false,gotSpeech=false,silenceT=null,skipIdle=0,stopping=false;
+const joinText=(a,b)=>{b=String(b||'');return a?a+b:b.replace(/^\s+/,'')};
+function showLive(){
+  if(mode!=='listening')return;
+  if(!heard&&!partial){liveEl.innerHTML='<span class="w">'+(dictPhase==='starting'?'Opening the microphone…':'Go ahead, I\'m listening.')+'</span>';return}
+  liveEl.innerHTML='<span>'+esc(heard)+' <span class="p">'+esc(partial)+'</span></span>';
+}
+function armSilence(){
+  clearTimeout(silenceT);
+  if(!wantListen||dictPhase!=='listening')return;
+  const ms=!gotSpeech?(loop?NOSPEECH_LOOP_MS:NOSPEECH_MS):partial?PARTIAL_PAUSE_MS:PAUSE_MS;
+  silenceT=setTimeout(()=>{if(wantListen&&mode==='listening')finish()},ms);
+}
+function listen(){                     // only ever called from a click or key press
+  if(!dict)return;
+  if(mode==='listening'){finish();return}
+  if(testing)abortTest();
+  interrupt();listenAuto=false;
+  beginDictation();
+}
+function beginDictation(){
+  heard='';partial='';cancelled=false;gotSpeech=false;
+  if(stopping&&!wantListen)skipIdle++;          // the last session's "idle" is still to come
+  q.value='';fit();
+  const already=!!(dict.active&&dict.active());
+  wantListen=true;dictPhase=already&&!stopping?'listening':'starting';
+  setMode('listening');armSilence();
+  const my=gen;let p;
+  try{p=dict.start()}catch(e){p=Promise.reject(e)}
+  Promise.resolve(p).then(()=>{if(my!==gen||!wantListen)return;if(listenAuto)autoOk=true;if(dictPhase==='starting'){dictPhase='listening';render();armSilence()}})
+   .catch(e=>{const c=(e&&e.code)||'upstream_error';if(my!==gen)return;
+     if(c==='stopped'){settleLater();return}
+     endListening(c)});
+}
+function finish(){
+  if(!wantListen)return;clearTimeout(silenceT);
+  if(dictPhase==='starting'&&!gotSpeech){cancelListening();return}
+  dictPhase='finishing';render();stopDict();
+  // reply straight away with what we have; don't wait for the microphone to finish closing
+  if((heard+partial).trim())endListening('stopped');
+}
+function cancelListening(){if(!wantListen)return;cancelled=true;clearTimeout(silenceT);stopDict()}
+function stopDict(){stopping=true;let p;try{p=dict.stop()}catch(e){p=Promise.resolve()}Promise.resolve(p).catch(()=>{}).then(settleLater)}
+// if the "idle" state change never arrives, settle anyway
+function settleLater(){setTimeout(()=>{stopping=false;if(wantListen&&!(dict&&dict.active&&dict.active()))endListening('stopped')},600)}
+const CANCEL_RE=/^(stop|stop listening|cancel|never ?mind|nothing|forget it|be quiet|quiet|shush|hush|no thanks|no thank you)$/;
+const BYE_RE=/\b(good ?bye|bye( bye)?|good night|that('?s| is| will be) all|that'?ll be all|end (the |this )?conversation|see you( later)?|cheerio|ta ?ta)\b/;
+function intent(text){const t=text.toLowerCase().replace(/[^a-z' ]+/g,' ').replace(/\s+/g,' ').trim().replace(/^((mako|maco|macko|mocha|mago|hey mako|hey) |ok |okay |oh )+/,'').replace(/( (mako|maco|macko|mocha|mago)| please| thanks| thank you)+$/,'');
+  if(CANCEL_RE.test(t))return 'cancel';if(t.split(' ').length<=7&&BYE_RE.test(t))return 'bye';return 'ask'}
+function endListening(reason){
+  if(!wantListen)return;
+  wantListen=false;clearTimeout(silenceT);dictPhase='';
+  const text=joinText(heard,partial?(heard?' ':'')+partial:'').trim();partial='';
+  const wasAuto=listenAuto;listenAuto=false;
+  if(cancelled){cancelled=false;loop=false;endAfter=false;q.value='';fit();if(mode==='listening')setMode('idle');return}
+  if(mode!=='listening')return;
+  if(wasAuto&&!gotSpeech&&reason!=='stopped'){autoOk=false;toWaiting();return}   // couldn't reopen by itself: ask for a tap
+  if(dictKind==='native'&&(reason==='not_granted'||reason==='unavailable')){loop=false;setMode('idle');noMic(WEB?'Microphone access is blocked for this site. Allow it from the address bar\'s site settings, then tap to talk again. You can still type below.':(isSafari?'Safari\'s':'This browser\'s')+' own speech recognition was refused inside this page (or its microphone permission is off). For voice, open Mako in Google Chrome or the Claude desktop app. You can still type below.');showBanner();return}
+  if(reason==='not_granted'){loop=false;setMode('idle');micBlocked();return}
+  if(reason==='unavailable'){loop=false;setMode('idle');noMic('Voice input isn\'t available for this account or browser. Try Chrome or the Claude desktop app, or type below.');return}
+  if(reason==='dismissed'){loop=false;setMode('idle');note('No harm done. Tap to talk again when you\'re ready, and choose Allow when asked.');return}
+  if(reason==='no_gesture'){autoOk=false;if(loop)toWaiting();else setMode('idle');return}
+  if(reason==='rate_limited'&&!text){loop=false;setMode('idle');note('The microphone is busy just now (perhaps dictation elsewhere in Claude). Try again in a moment.');return}
+  if(reason==='hidden'){loop=false;setMode('idle');if(text){q.value=text;fit()}return}
+  if(text){
+    const it=intent(text);
+    if(it==='cancel'){loop=false;endAfter=false;q.value='';fit();setMode('idle');note('Very good. I\'ll be here if you need me.');return}
+    if(convoOn)loop=true;
+    endAfter=it==='bye';
+    turnT0=lastWord||Date.now();ask(text,{voice:true});return;
+  }
+  q.value='';fit();
+  if(reason==='upstream_error')note('The microphone or speech service hiccupped. Do try again.');
+  else if(reason==='time_limit'){}
+  else if(reason!=='viewer_stopped')note(loop?'I didn\'t hear anything, so I\'ll stand by. Tap to talk when you need me.':'I didn\'t catch anything. Tap to talk, then speak.');
+  loop=false;endAfter=false;setMode('idle');
+}
+
+// microphone check: listens for a few seconds and confirms words arrive
+const meter=$('meter');meter.innerHTML='<i></i>'.repeat(24);
+let testing=false,testHeard='',testTimer=null,meterTimer=null,lastWord=0;
+function mtSet(cls,msg){$('mtDot').className='dot '+cls;$('mtStatus').textContent=msg}
+function pulse(){lastWord=Date.now()}
+function runMeter(on){
+  clearInterval(meterTimer);meter.classList.toggle('on',on);
+  const bars=[...meter.children];
+  if(!on){bars.forEach(b=>b.style.height='15%');return}
+  meterTimer=setInterval(()=>{const live=Date.now()-lastWord<450;bars.forEach(b=>b.style.height=(live?25+Math.random()*75:10+Math.random()*12)+'%')},110);
+}
+function micTest(){
+  if(!dict)return;
+  if(testing){stopDict();return}
+  if(mode==='listening'||mode==='thinking')return;
+  if(mode==='speaking')interrupt();
+  loop=false;endAfter=false;if(mode!=='idle')setMode('idle');
+  testing=true;testHeard='';
+  let p;try{p=dict.start()}catch(e){p=Promise.reject(e)}
+  Promise.resolve(p).catch(e=>{if(e&&e.code==='stopped')return;endTest(e&&e.code)});
+  mtSet('run','Listening… say "Hello, Mako"');$('mtBtn').textContent='Stop test';
+  $('mtSay').hidden=false;$('mtSay').textContent='Nothing heard yet';
+  runMeter(true);
+  testTimer=setTimeout(()=>{if(testing)stopDict()},8000);
+}
+function abortTest(){if(!testing)return;testing=false;clearTimeout(testTimer);runMeter(false);$('mtBtn').textContent='Test microphone';mtSet(testHeard?'ok':'',testHeard?'Microphone working. Mako can hear you.':'Microphone test stopped')}
+function endTest(code){
+  if(!testing)return;testing=false;stopping=false;clearTimeout(testTimer);runMeter(false);$('mtBtn').textContent='Test again';
+  if(testHeard){mtSet('ok','Microphone working. Mako can hear you.');$('mtSay').innerHTML='Heard: <b></b>';$('mtSay').querySelector('b').textContent='"'+testHeard+'"'}
+  else if(code==='not_granted'){mtSet('bad','Microphone blocked');$('mtSay').textContent='Allow the microphone from this page\'s Permissions menu or your browser\'s address bar, then test again.';$('mt').classList.add('show')}
+  else if(code==='unavailable'){mtSet('bad','Voice input not offered here');$('mtSay').textContent='Try Chrome or the Claude desktop app.';$('mt').classList.add('show')}
+  else if(code==='dismissed'){mtSet('','Microphone not tested yet');$('mtSay').textContent='The permission question was closed. Tap Test microphone again and choose Allow.'}
+  else if(code==='rate_limited'){mtSet('bad','Microphone busy');$('mtSay').textContent='Something else is using dictation right now. Try again in a moment.'}
+  else{mtSet('bad','No speech heard');$('mtSay').textContent='Check that the right microphone is selected in your computer\'s sound settings, that it isn\'t muted, and speak a little closer. Then test again.'}
+}
+// no speech-to-text here: still ask the browser for the microphone and show a live level
+async function permTest(){
+  const out=$('mtSay');out.hidden=false;
+  const go2='For full voice conversation, open this same link in Google Chrome or the Claude desktop app.';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){mtSet('bad','This view cannot reach the microphone');out.textContent=go2;return}
+  mtSet('run','Asking your browser for microphone permission…');out.textContent='Choose Allow if your browser asks.';
+  let s;
+  try{s=await navigator.mediaDevices.getUserMedia({audio:true})}
+  catch(e){mtSet('bad',e&&e.name==='NotAllowedError'?'Microphone permission blocked':'Microphone unavailable');out.textContent=(e&&e.name==='NotAllowedError'?'This browser did not let the page use the microphone. ':'No microphone could be opened here. ')+go2;return}
+  mtSet('run','Microphone allowed. Say something…');$('mtBtn').disabled=true;
+  const bars=[...meter.children];meter.classList.add('on');let peak=0,ac=null,iv=null;
+  try{ac=new (window.AudioContext||window.webkitAudioContext)();const an=ac.createAnalyser();an.fftSize=256;ac.createMediaStreamSource(s).connect(an);const buf=new Uint8Array(an.fftSize);
+    iv=setInterval(()=>{an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));peak=Math.max(peak,m);const lvl=Math.min(1,m/50);bars.forEach((b,i)=>b.style.height=(10+lvl*90*(0.6+0.4*Math.sin(i+Date.now()/90)))+'%')},90);}catch(e){}
+  setTimeout(()=>{clearInterval(iv);s.getTracks().forEach(t=>t.stop());if(ac)ac.close().catch(()=>{});runMeter(false);$('mtBtn').disabled=false;$('mtBtn').textContent='Test again';
+    if(peak>6){mtSet('ok','Microphone allowed and picking up sound');out.textContent='Your microphone works, but this view cannot turn speech into text for Mako. '+go2}
+    else{mtSet('bad','Microphone allowed, but no sound heard');out.textContent='Check the input device in System Settings > Sound and that it is not muted. '+go2}
+  },5000);
+}
+$('mtBtn').addEventListener('click',()=>dict?micTest():permTest());
+
+function noMic(msg){if(dict&&wantListen){wantListen=false}dict=null;$('mtBtn').disabled=false;$('mt').classList.add('show');mtSet('bad','Voice input unavailable here');mic.hidden=true;talk.disabled=true;talkLbl.textContent='Voice input unavailable';convoEl.closest('.sw').hidden=true;hint.textContent=msg;hint.style.display='block';note(msg)}
+function micBlocked(){
+  mtSet('bad','Microphone blocked');$('mt').classList.add('show');
+  note('Microphone access was declined, so Mako can\'t hear you. You can allow it from this page\'s Permissions menu, or simply type.');
+  const pm=window.claude&&window.claude.use&&window.claude.use('permissions');
+  Promise.resolve(pm).then(p=>{if(!p||!p.manage)return;const b=document.createElement('button');b.type='button';b.className='mtbtn';b.textContent='Open permissions';
+    b.addEventListener('click',()=>{p.manage().catch(()=>note('Use the Permissions menu at the top of this page to allow the microphone.'))});const d=document.createElement('div');d.className='note';d.append(b);log.append(d);scroll()}).catch(()=>{});
+}
+mic.addEventListener('click',listen);
+talk.addEventListener('click',listen);
+halt.addEventListener('click',()=>{
+  if(mode==='listening')cancelListening();
+  else if(mode==='thinking'){loop=false;endAfter=false;if(ctl){try{ctl.abort()}catch(e){}}}
+  else if(mode==='speaking'){loop=false;endAfter=false;interrupt();setMode('idle')}
+  else if(mode==='waiting')endConvo();
+});
+// the orb is a talk button; while it's your turn, any empty spot on the page is too
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t===cv){if(dict)listen();else q.focus();return}
+  if(mode!=='waiting'||!dict||!(t.closest&&t.closest('#demo')))return;
+  if(t.closest&&t.closest('button,select,textarea,input,label,a,.banner,.help,.mictest,.msg'))return;
+  listen();
+});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&b!==talk&&e.detail>0)b.blur()});
+function toggleHelp(){const h=$('help');h.hidden=!h.hidden;$('qm').setAttribute('aria-expanded',String(!h.hidden))}
+$('qm').addEventListener('click',toggleHelp);
+document.addEventListener('keydown',e=>{
+  const tag=(document.activeElement&&document.activeElement.tagName)||'';
+  if(e.key==='Escape'){
+    if(mode==='listening')cancelListening();
+    else if(mode==='thinking'){loop=false;endAfter=false;if(ctl){try{ctl.abort()}catch(_){}}}
+    else if(mode==='waiting')endConvo();
+    else if(mode==='speaking'){loop=false;endAfter=false;if(/TEXTAREA|INPUT|SELECT/.test(tag)){interrupt();setMode('idle')}}  // otherwise the platform's own Escape ends the reading
+    return;
+  }
+  if(/TEXTAREA|INPUT|SELECT/.test(tag)||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='?'){e.preventDefault();toggleHelp();return}
+  const isSpace=e.code==='Space'||e.key===' ';
+  if(!isSpace&&!(e.key==='Enter'&&mode==='waiting'))return;
+  if(tag==='BUTTON'&&(isSpace||e.key==='Enter'))return;   // a focused button handles its own Space and Enter
+  if(!demoSeen&&mode==='idle')return;
+  e.preventDefault();if(e.repeat)return;
+  if(dict)listen();
+});
+let demoSeen=false;
+try{new IntersectionObserver(es=>{demoSeen=es[0].isIntersecting},{threshold:.35}).observe($('demo'))}catch(e){demoSeen=true}
+
+// backup: the browser's own speech recognition, shaped like the dictation capability
+function nativeDict(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+  let rec=null,state='idle';const ps=[],fs=[],ss=[],waiters=[];
+  const emit=(a,v)=>a.slice().forEach(f=>{try{f(v)}catch(e){}});
+  const set=(s,reason)=>{state=s;emit(ss,reason?{state:s,reason}:{state:s})};
+  const sub=(a,f)=>{a.push(f);return()=>{const i=a.indexOf(f);if(i>=0)a.splice(i,1)}};
+  return {
+    start(){if(rec)return Promise.resolve();return new Promise((res,rej)=>{
+      let started=false,err=null;let r;
+      try{r=rec=new SR()}catch(e){rej({code:'unavailable'});return}
+      r.lang=navigator.language||'en-US';r.interimResults=true;r.continuous=true;
+      set('starting');
+      r.onstart=()=>{started=true;set('listening');res()};
+      r.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){const t=x[0].transcript.trim();if(t)emit(fs,{text:' '+t})}else interim+=x[0].transcript}emit(ps,{text:interim.trim()})};
+      r.onerror=e=>{err=e.error};
+      r.onend=()=>{if(rec===r)rec=null;
+        const code=!err||err==='no-speech'||err==='aborted'?'stopped':err==='not-allowed'?'not_granted':err==='service-not-allowed'||err==='language-not-supported'?'unavailable':'upstream_error';
+        if(!started)rej({code});
+        emit(ps,{text:''});set('idle',code);waiters.splice(0).forEach(f=>f())};
+      try{r.start()}catch(e){rec=null;set('idle','unavailable');rej({code:'unavailable'})}
+    })},
+    stop(){return new Promise(res=>{if(!rec){res();return}waiters.push(res);if(state!=='idle'&&state!=='finishing')set('finishing');try{rec.stop()}catch(e){res()}})},
+    active(){return state!=='idle'},
+    onPartial(f){return sub(ps,f)},onFinal(f){return sub(fs,f)},
+    onState(f){const u=sub(ss,f);if(state!=='idle')setTimeout(()=>f({state}),0);return u}
+  };
+}
+
+const UA=navigator.userAgent||'';
+const isSafari=/safari/i.test(UA)&&!/chrome|chromium|crios|edg|fxios|firefox|android|opr\//i.test(UA);
+function showBanner(){
+  let h='';
+  if(WEB){if(!dict)h='<p><b>This browser can\'t take voice input.</b> Use Chrome, Edge or Safari to talk to Mako, or type below.</p>';else if(!tts)h='<p><b>This browser can\'t speak aloud</b>, so Mako\'s replies appear as text.</p>';banner.innerHTML=h;banner.hidden=!h;return}
+  const link='<p>Copy this link, then paste it into Chrome\'s address bar:</p><p><span class="url" id="selfUrl">'+esc(SELF_URL)+'</span> <button type="button" class="mtbtn" id="copyUrl">Copy link</button></p>';
+  if(isSafari&&(!tts||dictKind!=='claude')){
+    h='<p><b>You\'re in Safari.</b> Mako\'s spoken voice and Claude\'s microphone only work in <b>Google Chrome</b> or the <b>Claude desktop app</b>. Here she can read and write only.</p>'+
+      (dictKind==='native'?'<p>Safari\'s own speech recognition is offered as a fallback for talking to her; it may not work inside this page.</p>':'')+link;
+  }else if(!tts&&!dict){h='<p><b>Voice isn\'t available in this view.</b> You can still type. For a spoken conversation, open Mako in Google Chrome or the Claude desktop app (its main window).</p>'+link}
+  else if(!tts){h='<p><b>Mako can hear you here but can\'t speak aloud in this view</b>, so her replies appear as text. For her voice, use Google Chrome or the Claude desktop app.</p>'}
+  else if(!dict){h='<p><b>Mako can speak here but can\'t hear you in this view.</b> Type below, or open her in Google Chrome or the Claude desktop app to talk.</p>'+link}
+  if(!h){banner.hidden=true;return}
+  banner.innerHTML=h;banner.hidden=false;
+  const cb=$('copyUrl');if(cb)cb.addEventListener('click',()=>{
+    const done=()=>{cb.textContent='Copied';setTimeout(()=>cb.textContent='Copy link',2000)};
+    const fallback=()=>{try{const r=document.createRange();r.selectNodeContents($('selfUrl'));const s=getSelection();s.removeAllRanges();s.addRange(r);if(document.execCommand&&document.execCommand('copy'))done();else cb.textContent='Selected: press ⌘C'}catch(e){cb.textContent='Select the link and copy it'}};
+    try{navigator.clipboard.writeText(SELF_URL).then(done,fallback)}catch(e){fallback()}
+  });
+}
+
+
+// ---- on a normal website (e.g. Vercel) there is no window.claude: use the site's own API and the browser ----
+const WEB=!(window.claude&&window.claude.use);
+function webSample(){
+  return async function(convo,opts={}){
+    const msgs=convo.map(m=>({role:m.role,content:m.content}));
+    const k=msgs[0].content.indexOf('Conversation begins.\n\n');if(k>=0)msgs[0].content=msgs[0].content.slice(k+22);   // the server adds Mako's persona itself
+    const now=new Date().toLocaleString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    let r;
+    try{r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:msgs,voice:opts.modelTier==='quick',now}),signal:opts.signal})}
+    catch(e){throw{code:e&&e.name==='AbortError'?'cancelled':'upstream_error'}}
+    if(!r.ok||!r.body){let j={};try{j=await r.json()}catch(e){}throw{code:r.status===429||j.code==='rate_limited'?'rate_limited':'upstream_error'}}
+    const rd=r.body.getReader(),dec=new TextDecoder();let text='';
+    try{for(;;){const {done,value}=await rd.read();if(done)break;const d=dec.decode(value,{stream:true});text+=d;if(opts.onText)opts.onText({text,delta:d})}}
+    catch(e){throw{code:e&&e.name==='AbortError'?'cancelled':'upstream_error',text}}
+    return {text,truncated:false};
+  };
+}
+// speech out: ElevenLabs through /api/tts when the site has a key, otherwise the browser's own voices
+const FEMALE=['Google UK English Female','Microsoft Sonia Online','Microsoft Libby Online','Microsoft Maisie Online','Microsoft Aria Online','Microsoft Jenny Online','Microsoft Ava Online','Serena','Kate','Stephanie','Martha','Ava','Samantha','Karen','Moira','Tessa','Fiona','Victoria','Allison','Susan','Zira'];
+async function webTts(){
+  let eleven=false;
+  try{const r=await fetch('/api/tts');if(r.ok)eleven=!!(await r.json()).enabled}catch(e){}
+  const ss=window.speechSynthesis;
+  if(!eleven&&!ss)return null;
+  let voices=[];
+  function loadVoices(){
+    if(!ss)return;const all=ss.getVoices().filter(v=>/^en/i.test(v.lang));
+    const score=v=>{const i=FEMALE.findIndex(n=>v.name.includes(n));return (i<0?100:i)-(/en-GB/i.test(v.lang)?.5:0)};
+    voices=all.filter(v=>FEMALE.some(n=>v.name.includes(n))).sort((a,b)=>score(a)-score(b)).slice(0,4);
+    if(!voices.length)voices=all.slice(0,4);
+    if(!eleven){[...voiceSel.options].forEach((o,i)=>{const v=voices[i];o.hidden=!v;if(v)o.textContent=v.name.replace(/^(Google|Microsoft) /,'').replace(/ Online.*$/,'').replace(/ \(.*\)$/,'')});
+      if(voiceSel.selectedOptions[0]&&voiceSel.selectedOptions[0].hidden)voiceSel.selectedIndex=0}
+  }
+  if(ss){loadVoices();ss.addEventListener&&ss.addEventListener('voiceschanged',loadVoices)}
+  if(eleven)setTimeout(()=>{const p=voiceSel.closest('.vpick');if(p)p.hidden=true},0);   // one fixed ElevenLabs voice
+  const subs=[];let token=0,active=0,audio=null,chain=Promise.resolve();
+  const emit=(state,reason)=>subs.forEach(f=>{try{f({state,reason})}catch(e){}});
+  const split=t=>{t=String(t).trim();const parts=t.match(/[^.!?\n]+[.!?]*["')\]]*\s*|\n+/g)||[t];const out=[];let cur='';
+    for(const p of parts){if((cur+p).length>220&&cur.trim()){out.push(cur.trim());cur=p}else cur+=p}if(cur.trim())out.push(cur.trim());return out};
+  const flat=what=>(Array.isArray(what)?what.map(l=>l&&l.text||''):[what]).flatMap(split).filter(Boolean);
+  const pick=o=>{const i=['rounded','buttery','airy','glassy'].indexOf(o&&o.voice);return voices[i>=0?i:0]||voices[0]||null};
+  function fetchAudio(text,my){return fetch('/api/tts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text})})
+    .then(r=>{if(!r.ok)throw{code:r.status===429?'rate_limited':'error'};return r.blob()}).then(b=>{if(my!==token)throw{code:'stopped'};return URL.createObjectURL(b)})}
+  function playUrl(url,o,my){return new Promise((res,rej)=>{if(my!==token){URL.revokeObjectURL(url);rej({code:'stopped'});return}
+    const a=new Audio(url);audio=a;a.preservesPitch=true;a.playbackRate=(o&&o.rate)||1;a._rej=rej;
+    a.onended=()=>{URL.revokeObjectURL(url);audio=null;res()};a.onerror=()=>{URL.revokeObjectURL(url);rej({code:'error'})};
+    a.play().catch(e=>rej({code:e&&e.name==='NotAllowedError'?'no_gesture':'error'}))})}
+  function utter(text,o,my){return new Promise((res,rej)=>{if(my!==token){rej({code:'stopped'});return}
+    const u=new SpeechSynthesisUtterance(text),v=pick(o);if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=(o&&o.rate)||1;
+    u.onend=()=>res();u.onerror=e=>rej({code:e.error==='not-allowed'?'no_gesture':(e.error==='interrupted'||e.error==='canceled')?'stopped':'error'});ss.speak(u)})}
+  function enqueue(what,o){
+    const my=token,lines=flat(what);
+    const urls=eleven?lines.map(l=>{const p=fetchAudio(l,my);p.catch(()=>{});return p}):null;   // fetch every line now, play in order
+    active++;if(active===1)emit('speaking');
+    const run=chain.catch(()=>{}).then(async()=>{for(let i=0;i<lines.length;i++){if(my!==token)throw{code:'stopped'};
+      if(eleven)await playUrl(await urls[i],o,my);else await utter(lines[i],o,my)}});
+    chain=run;
+    return run.finally(()=>{active--;if(active===0&&my===token)emit('idle','completed')});
+  }
+  return {
+    speak(what,o){this.stop(true);return enqueue(what,o)},
+    add(what,o){return enqueue(what,o)},
+    stop(quiet){token++;if(ss)ss.cancel();if(audio){try{audio.pause()}catch(e){}const r=audio._rej;audio=null;if(r)r({code:'stopped'})}
+      chain=Promise.resolve();if(active>0){active=0;if(!quiet)emit('idle','viewer_stopped')}},
+    onState(f){subs.push(f);return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}},
+    setRate(r){if(audio)audio.playbackRate=r}
+  };
+}
+const webClaude={use:async n=>n==='sample'?webSample():n==='tts'?webTts():null};
+
+(async()=>{
+  const c=WEB?webClaude:window.claude;
+  if(!c||!c.use){ready=true;noMic('Voice and replies need this page to be opened on claude.ai while signed in.');showBanner();return}
+  c.use('sample').then(s=>{sample=s}).catch(()=>{});
+  const tp=c.use('tts').then(t=>{if(!t){$('voice').closest('.vpick').hidden=true;return}tts=t;spk.hidden=false;if(t.onState)t.onState(({state})=>{if(state==='speaking'&&turnT0){showLat(Date.now()-turnT0);turnT0=0}});document.querySelectorAll('.hear').forEach(b=>b.hidden=false);hearBtn(greetEl,GREET);greet()}).catch(()=>{$('voice').closest('.vpick').hidden=true});
+  let d=await c.use('dictation').catch(()=>null);
+  if(d)dictKind='claude';else{d=nativeDict();if(d)dictKind='native'}
+  ready=true;
+  if(!d){await tp;showBanner();const br=/firefox|fxios/i.test(UA)?'Firefox':isSafari?'Safari':'this browser';noMic(WEB?'Voice input isn\'t supported in '+br+'. Use Chrome, Edge or Safari to talk to Mako. You can still type below.':'Voice input isn\'t supported in '+br+'. Open this same link in Google Chrome (or Edge, Arc or Brave), or in the Claude desktop app, and the microphone will work. You can still type below.');return}
+  dict=d;mic.hidden=false;$('mtBtn').disabled=false;render();
+  d.onPartial(({text})=>{if(text)pulse();
+    if(testing){if(text)$('mtSay').textContent='Hearing: '+(testHeard+' '+text).trim();return}
+    if(!wantListen)return;
+    partial=(text||'').trim();if(partial)gotSpeech=true;
+    q.value=(heard+(partial?(heard?' ':'')+partial:'')).trim();fit();showLive();armSilence()});
+  d.onFinal(({text})=>{pulse();
+    if(testing){testHeard=joinText(testHeard,text).trim();$('mtSay').textContent='Hearing: '+testHeard;setTimeout(()=>{if(testing)stopDict()},700);return}
+    if(!wantListen)return;
+    heard=joinText(heard,text);partial='';if(heard.trim())gotSpeech=true;
+    q.value=heard.trim();fit();showLive();armSilence()});
+  d.onState(({state,reason})=>{
+    if(state==='idle'){stopping=false;if(skipIdle>0){skipIdle--;return}}
+    if(testing){if(state==='idle')endTest(reason);return}
+    if(state==='idle'){if(wantListen)endListening(reason||'stopped');else render();return}
+    if(!wantListen)return;
+    if(dictPhase!=='finishing'||state==='finishing'){dictPhase=state;render();armSilence()}
+  });
+  await tp;showBanner();
+})();
+
+// the waveform: a row of bars that idles, listens, thinks and speaks
+const ctx=cv.getContext('2d');
+let W=0,H=0,amp=0,pal=null,palT=0;
+function size(){const r=fig.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);if(reduce)draw(0)}
+const ro=new ResizeObserver(size);ro.observe(fig);
+const TARGET={idle:.08,listening:.45,thinking:.12,speaking:.75,waiting:.18},SPEED={idle:.5,listening:1.4,thinking:1,speaking:1.8,waiting:.8};
+function colours(){const s=getComputedStyle(document.documentElement);return{ink:s.getPropertyValue('--ink').trim()||'#111',acc:s.getPropertyValue('--accent').trim()||'#f2541b',mute:s.getPropertyValue('--line-strong').trim()||'#ccc'}}
+function draw(t){
+  if(!pal||t-palT>800){pal=colours();palT=t}
+  ctx.clearRect(0,0,W,H);
+  const n=Math.max(24,Math.min(64,Math.floor(W/12))),gap=W/n,bw=Math.max(2,gap*.42),cy=H/2;
+  const live=mode==='listening'&&Date.now()-lastWord<500;
+  amp+=(((TARGET[mode]||.08)+(live?.4:0))-amp)*.08;
+  const sp=SPEED[mode]||.5,hot=mode==='listening'||mode==='speaking'||mode==='waiting';
+  for(let i=0;i<n;i++){
+    const x=gap*i+gap/2,f=1-Math.abs(i-(n-1)/2)/((n-1)/2);
+    let v=.5+.5*Math.sin(i*.55+t*.003*sp)*Math.cos(i*.21-t*.0017*sp);
+    let h=2+(H*.78)*amp*(.25+.75*f)*v;
+    if(mode==='thinking'){const p=((t*.0012)%1)*n;h=2+H*.22*Math.max(0,1-Math.abs(i-p)/2.5)}
+    if(mode==='waiting')h*=.75+.25*Math.sin(t*.004);
+    ctx.fillStyle=hot?pal.acc:(mode==='thinking'?pal.ink:pal.mute);
+    ctx.globalAlpha=hot?(.35+.65*f):1;
+    const r=Math.min(bw/2,h/2);ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(x-bw/2,cy-h/2,bw,h,r);else ctx.rect(x-bw/2,cy-h/2,bw,h);
+    ctx.fill();
+  }
+  ctx.globalAlpha=1;
+}
+function loopDraw(t){draw(t);requestAnimationFrame(loopDraw)}
+size();if(!reduce)requestAnimationFrame(loopDraw);else draw(0);
+{const a=$('supWeb'),b=$('supClaude');if(a&&b){(WEB?b:a).hidden=true}}
+{const d=$('dataRow');if(d&&WEB)d.textContent='Your words go to Claude to write a reply and aren\'t stored. Only your voice and speed settings are saved, in this browser.'}
+render();
+}
+</script>
+
+</body>
+</html>
