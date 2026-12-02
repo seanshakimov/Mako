@@ -2,11 +2,13 @@
 
 A voice assistant you can simply talk to. Tap once, say what you need, pause, and Mako answers out loud. She starts speaking while the rest of her reply is still being written, and you can interrupt her mid-sentence.
 
-The landing page and the live demo are one static page (`index.html`) plus two small Vercel functions:
+The site is static pages plus two small Vercel functions:
 
 | File | What it does |
 |---|---|
-| `index.html` | The landing page and the working demo |
+| `index.html` | The landing page: a working demo of talking to Mako |
+| `mission.html` | The company's goals, principles and rough roadmap |
+| `site.css`, `motion.js` | Shared styles (white and purple) and the page animations |
 | `api/chat.js` | Streams Mako's replies from Claude. Mako's personality lives here, and requests are limited to short chats so the endpoint can't be used as a general Claude proxy |
 | `api/tts.js` | Optional: a human-sounding ElevenLabs voice. Without it the page uses the browser's built-in voices |
 
