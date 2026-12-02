@@ -51,3 +51,79 @@
     els.forEach((el) => (el.classList.contains("pre") ? io.observe(el) : show(el)));
   }
 }
+
+// hero dot field: dots pop in from the centre, ripple outward, and a voice waveform runs through them.
+// It swells when the demo below is listening or speaking, and dots near the pointer lift.
+{
+  const cv = document.getElementById("dots");
+  if (cv && cv.getContext) {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ctx = cv.getContext("2d");
+    const css = getComputedStyle(document.documentElement);
+    const ACC = css.getPropertyValue("--accent").trim() || "#6a4cff";
+    const DOT = css.getPropertyValue("--dot").trim() || "#e2dcfa";
+    let W = 0, H = 0, gap = 14, cols = 0, rows = 0, level = 0.38, target = 0.38;
+    let mx = -1e4, my = -1e4, onScreen = true;
+    const t0 = performance.now();
+
+    function size() {
+      const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      gap = W < 600 ? 12 : 14;
+      cols = Math.max(8, Math.floor(W / gap)); rows = Math.max(5, Math.floor(H / gap));
+      if (reduce) draw(4000);
+    }
+
+    function draw(now) {
+      const t = (now - t0) / 1000;
+      level += (target - level) * 0.04;
+      ctx.clearRect(0, 0, W, H);
+      const ox = (W - (cols - 1) * gap) / 2, oy = (H - (rows - 1) * gap) / 2;
+      const cx = (cols - 1) / 2, cy = (rows - 1) / 2, maxd = Math.hypot(cx, cy * 1.6) || 1;
+      for (let i = 0; i < cols; i++) {
+        const u = i / (cols - 1);
+        const env = Math.sin(Math.PI * u) ** 1.3;                       // quiet at the edges
+        const amp = env * level *
+          (0.55 + 0.45 * Math.sin(i * 0.31 - t * 3.0)) *                // the travelling wave
+          (0.65 + 0.35 * Math.sin(i * 0.11 + t * 1.6)) *                // slower swell, like phrasing
+          (0.82 + 0.18 * Math.sin(i * 0.93 + t * 6.2));                 // syllable flicker
+        const half = amp * rows / 2;
+        for (let j = 0; j < rows; j++) {
+          const x = ox + i * gap, y = oy + j * gap;
+          const d = Math.hypot(i - cx, (j - cy) * 1.6) / maxd;
+          const pop = Math.min(1, Math.max(0, (t - d * 0.9) / 0.3));   // askrema su-pop: centre first
+          if (pop <= 0) continue;
+          const grow = pop < 1 ? 1 + 0.6 * Math.sin(pop * Math.PI) * (1 - pop) : 1;
+          const dy = Math.abs(j - cy), lit = dy <= half;
+          const ripple = 0.5 + 0.5 * Math.sin(t * 2.6 - d * 14);       // askrema su-wave: soft rings outward
+          let r = lit ? 2.3 : 1.35;
+          const pd = Math.hypot(x - mx, y - my);
+          if (pd < 80) r *= 1 + (1 - pd / 80) * 0.9;
+          ctx.globalAlpha = (lit ? 0.35 + 0.65 * Math.min(1, half - dy + 0.4) : 0.4 + 0.45 * ripple) * pop;
+          ctx.fillStyle = lit ? ACC : DOT;
+          ctx.beginPath(); ctx.arc(x, y, r * pop * grow, 0, 6.2832); ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function loop(now) { if (onScreen && !document.hidden) draw(now); requestAnimationFrame(loop); }
+
+    const ro = new ResizeObserver(size); ro.observe(cv); size();
+    if (!reduce) {
+      const io = new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; }); io.observe(cv);
+      requestAnimationFrame(loop);
+      const field = cv.parentElement;
+      field.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+      field.addEventListener("pointerleave", () => { mx = my = -1e4; });
+      // follow the demo: louder while Mako listens, loudest while she speaks
+      const st = document.getElementById("state");
+      if (st) {
+        const follow = () => { const s = st.textContent || ""; target = /^Speaking/.test(s) ? 0.95 : /^Listening/.test(s) ? 0.7 : /^Thinking/.test(s) ? 0.5 : 0.38; };
+        const mo = new MutationObserver(follow); mo.observe(st, { childList: true, characterData: true, subtree: true }); follow();
+      }
+    }
+  }
+}
