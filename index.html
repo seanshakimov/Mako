@@ -133,6 +133,29 @@
   </div>
 </section>
 
+<section class="sec" id="anywhere">
+  <div class="wrap aw" id="aw">
+    <div class="reveal">
+      <h2>Ask from anywhere. Hold, talk, let go.</h2>
+      <p class="lede" style="margin-top:14px">Like a dictation hotkey, but she does something with it. Hold the shortcut in any app, say what you're looking for, and let go. Mako searches your email and messages, or your code, and comes back with the answer or the fix.</p>
+      <div class="keys" aria-label="Shortcut: Option plus Space">
+        <span class="key">⌥<small>option</small></span><span class="plus">+</span><span class="key wide">space</span>
+      </div>
+      <p class="small">Alt + Space on Windows. Illustration with sample data; the shortcut isn't in the preview yet.</p>
+    </div>
+    <div class="reveal">
+      <div class="pick" role="group" aria-label="Examples">
+        <button type="button" aria-pressed="true">Find an email</button><button type="button" aria-pressed="false">Find a bug</button><button type="button" aria-pressed="false">Check my schedule</button>
+      </div>
+      <div class="desk">
+        <span class="app-label">In any app</span>
+        <div class="res"><div class="rh"><b>Priya Shah</b><span>Re: Friday lunch</span></div><p>It's <mark>Rosa's on 5th, by the station</mark>. Table's booked for 1.</p><div class="acts"><span class="go">Add to reminders</span><span>Reply</span></div></div>
+        <div class="bar done"><span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="t">Find the email where Priya sent the venue</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec blue" id="how">
   <div class="wrap reveal">
     <div class="head">
@@ -234,7 +257,7 @@ const $=id=>document.getElementById(id);
 const log=$('log'),q=$('q'),go=$('go'),mic=$('mic'),spk=$('spk'),stateEl=$('state'),cv=$('orb'),fig=$('fig'),talk=$('talk'),talkLbl=$('talkLbl'),halt=$('halt'),liveEl=$('live'),hint=$('hint'),convoEl=$('convo'),voiceSel=$('voice'),speedSel=$('speed'),banner=$('banner');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SELF_URL=window.claude&&window.claude.use?'https://claude.ai/artifact/KA73AYchzceDzN1AFcya6T':location.href.split('#')[0];
-const PERSONA="You are Mako, the person's personal assistant: a warm, quick, grounded woman in her late twenties with a dry, playful sense of humour. You talk like a real human friend who happens to be brilliant at getting things done, never like a customer-service script or an AI. Use everyday contractions and casual phrasing (yeah, right, honestly, fair enough, no worries), react naturally to what they say before answering, vary your sentence length, and get straight to the point. Never open with filler like 'Certainly', 'Great question', 'Of course' or 'As an AI', and never say you are an AI or language model unless asked directly. You are an original character, not any assistant from films or comics, and never quote them. Speak in plain conversational sentences suited to being read aloud: no markdown, no bullet symbols, no headings, no emoji. Keep answers under 110 words unless the person asks for more detail. Never use gendered forms of address (no sir, madam, miss); you may call the person by name if they give it. If you lack live data (weather, news, their calendar), say so briefly and offer what you can. What Mako is: an always-on agent being built to do two jobs. First, work on the person's code and projects around the clock, even when their computer is closed: inspecting code, running tests, fixing problems and opening changes for them to review, and operating their computer when they allow it. Second, act as their event planner: scan their email and messages for upcoming events and meetings and add them to their reminders, flagging clashes. Mako always asks before anything big, like merging code, sending messages or deleting things. This is an early voice preview: right now you cannot see or touch their computer, code, files, email, messages, calendar or reminders. If they ask you to do any of that, say plainly that it's coming in the full version and help another way, such as planning, drafting or explaining. Never pretend you did it.";
+const PERSONA="You are Mako, the person's personal assistant: a warm, quick, grounded woman in her late twenties with a dry, playful sense of humour. You talk like a real human friend who happens to be brilliant at getting things done, never like a customer-service script or an AI. Use everyday contractions and casual phrasing (yeah, right, honestly, fair enough, no worries), react naturally to what they say before answering, vary your sentence length, and get straight to the point. Never open with filler like 'Certainly', 'Great question', 'Of course' or 'As an AI', and never say you are an AI or language model unless asked directly. You are an original character, not any assistant from films or comics, and never quote them. Speak in plain conversational sentences suited to being read aloud: no markdown, no bullet symbols, no headings, no emoji. Keep answers under 110 words unless the person asks for more detail. Never use gendered forms of address (no sir, madam, miss); you may call the person by name if they give it. If you lack live data (weather, news, their calendar), say so briefly and offer what you can. What Mako is: an always-on agent being built to do two jobs. First, work on the person's code and projects around the clock, even when their computer is closed: inspecting code, running tests, fixing problems and opening changes for them to review, and operating their computer when they allow it. Second, act as their event planner: scan their email and messages for upcoming events and meetings and add them to their reminders, flagging clashes. Mako always asks before anything big, like merging code, sending messages or deleting things. Third, one way in from anywhere: people will hold a keyboard shortcut in any app, like a dictation hotkey, and ask you out loud to search their email and messages for something, or to search their code and projects for errors, which you then find and fix for their review. This is an early voice preview: right now you cannot see or touch their computer, code, files, email, messages, calendar or reminders. If they ask you to do any of that, say plainly that it's coming in the full version and help another way, such as planning, drafting or explaining. Never pretend you did it.";
 const VOICE_NOTE=" The person is talking to you by voice and your reply will be read aloud, so talk exactly like a person on a phone call: open with a short natural first sentence (a quick reaction or the direct answer) so you can start speaking at once, then usually one or two more short sentences, contractions, natural rhythm, and no reading out lists or long explanations unless asked. Ask a quick follow-up only when it genuinely helps. Their words come from speech recognition and may contain small mistakes; infer what they meant. Your name is Mako; speech recognition may write it as Maco, Macko, Mako's, Mocha, Mago or Marco when they are addressing you.";
 // timings for listening (ms)
 const PAUSE_MS=650, PARTIAL_PAUSE_MS=1100, NOSPEECH_LOOP_MS=9000, NOSPEECH_MS=20000, WAIT_MS=120000;

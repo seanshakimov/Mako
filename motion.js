@@ -138,3 +138,57 @@
     }
   }
 }
+
+// ask from anywhere: keys go down, the bar listens and types, searches, then a result pops up.
+// Cycles through three examples while on screen; the tabs or Option+Space pick one.
+{
+  const box = document.getElementById("aw");
+  if (box) {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const caps = [...box.querySelectorAll(".key")];
+    const bar = box.querySelector(".bar"), txt = box.querySelector(".bar .t"), res = box.querySelector(".res");
+    const tabs = [...box.querySelectorAll(".pick button")];
+    const SC = [
+      { q: "Find the email where Priya sent the venue", s: "Searching 2,418 emails",
+        r: '<div class="rh"><b>Priya Shah</b><span>Re: Friday lunch</span></div><p>It\'s <mark>Rosa\'s on 5th, by the station</mark>. Table\'s booked for 1.</p><div class="acts"><span class="go">Add to reminders</span><span>Reply</span></div>' },
+      { q: "Find what's breaking the checkout tests", s: "Searching checkout-web",
+        r: '<div class="rh"><b>cart/totals.ts</b><span>line 42</span></div><pre><code>const tax = <u>round(subtotal * rate)</u></code></pre><p>Tax is rounded before the discount, so some totals are off by a cent.</p><div class="acts"><span class="go">Fix it</span><span>Show me</span></div>' },
+      { q: "Did anyone move tomorrow's standup?", s: "Searching email and messages",
+        r: '<div class="rh"><b>Sam</b><span>Message, 8:12 PM</span></div><p>heads up, <mark>standup moved to 9:30 tomorrow</mark></p><p class="warn">Clashes with design review at 9:30</p><div class="acts"><span class="go">Ask Sam to shift it</span><span>Update reminder</span></div>' },
+    ];
+    let k = 0, timers = [], running = false;
+    const later = (f, ms) => timers.push(setTimeout(f, ms));
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    function show(i, still) {
+      clear(); k = i;
+      tabs.forEach((b, n) => b.setAttribute("aria-pressed", String(n === k)));
+      const s = SC[i];
+      if (still || reduce) { caps.forEach((c) => c.classList.remove("down")); bar.className = "bar done"; txt.textContent = s.q; res.innerHTML = s.r; res.classList.remove("off"); return; }
+      res.classList.add("off"); bar.className = "bar off"; txt.textContent = "";
+      later(() => { caps.forEach((c) => c.classList.add("down")); bar.className = "bar listening"; }, 450);
+      let t = 850;
+      for (let n = 1; n <= s.q.length; n++) { later(() => { txt.textContent = s.q.slice(0, n); }, t); t += 36; }
+      t += 380;
+      later(() => { caps.forEach((c) => c.classList.remove("down")); bar.className = "bar searching"; txt.textContent = s.s + "…"; }, t);
+      t += 1150;
+      later(() => { bar.className = "bar done"; txt.textContent = s.q; res.innerHTML = s.r; res.classList.remove("off"); }, t);
+      t += 4300;
+      later(() => { if (running) show((k + 1) % SC.length); }, t);
+    }
+    tabs.forEach((b, n) => b.addEventListener("click", () => { running = true; show(n); }));
+    if (reduce) show(0, true);
+    else {
+      const io = new IntersectionObserver((es) => {
+        const v = es[0].isIntersecting;
+        if (v && !running) { running = true; show(k); } else if (!v && running) { running = false; clear(); }
+      }, { threshold: 0.35 });
+      io.observe(box);
+      document.addEventListener("keydown", (e) => {
+        if (!running || !e.altKey || e.code !== "Space" || e.repeat) return;
+        const tag = (document.activeElement && document.activeElement.tagName) || "";
+        if (/TEXTAREA|INPUT|SELECT/.test(tag)) return;
+        e.preventDefault(); show((k + 1) % SC.length);
+      });
+    }
+  }
+}

@@ -4,6 +4,7 @@ Mako is an always-on AI agent you talk to. She's being built for two jobs:
 
 - **Work on your projects around the clock**, even when your computer is closed: inspect code, run tests, fix what's broken and open changes for review, and operate your computer when you allow it.
 - **Plan your events**: scan your email and messages for upcoming events and meetings, add them to your reminders, and flag clashes.
+- **Ask from anywhere**: hold a shortcut (⌥ Space) in any app, like a dictation hotkey, and ask out loud to search your email and messages, or to search your code and projects for errors that Mako then fixes for your review.
 
 This repo is the landing site and an early **voice preview**: tap once, say what you need, pause, and Mako answers out loud. She starts speaking while the rest of her reply is still being written, and you can interrupt her mid-sentence. The preview is conversation only; it can't touch your computer, code, email or calendar yet.
 
