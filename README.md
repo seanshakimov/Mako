@@ -1,13 +1,18 @@
 # Mako
 
-A voice assistant you can simply talk to. Tap once, say what you need, pause, and Mako answers out loud. She starts speaking while the rest of her reply is still being written, and you can interrupt her mid-sentence.
+Mako is an always-on AI agent you talk to. She's being built for two jobs:
+
+- **Work on your projects around the clock**, even when your computer is closed: inspect code, run tests, fix what's broken and open changes for review, and operate your computer when you allow it.
+- **Plan your events**: scan your email and messages for upcoming events and meetings, add them to your reminders, and flag clashes.
+
+This repo is the landing site and an early **voice preview**: tap once, say what you need, pause, and Mako answers out loud. She starts speaking while the rest of her reply is still being written, and you can interrupt her mid-sentence. The preview is conversation only; it can't touch your computer, code, email or calendar yet.
 
 The site is static pages plus two small Vercel functions:
 
 | File | What it does |
 |---|---|
-| `index.html` | The landing page: a working demo of talking to Mako |
-| `mission.html` | The company's goals, principles and rough roadmap |
+| `index.html` | The landing page: what Mako is for, plus the working voice preview |
+| `mission.html` | The mission: Mako's two jobs, six goals, her rules and a rough roadmap |
 | `site.css`, `motion.js` | Shared styles (white and purple) and the page animations |
 | `api/chat.js` | Streams Mako's replies from Claude. Mako's personality lives here, and requests are limited to short chats so the endpoint can't be used as a general Claude proxy |
 | `api/tts.js` | Optional: a human-sounding ElevenLabs voice. Without it the page uses the browser's built-in voices |

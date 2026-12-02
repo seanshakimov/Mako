@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mako</title>
-<meta name="description" content="Mako is a voice assistant you can simply talk to. Try the early preview: tap, speak, pause, and she answers out loud.">
+<meta name="description" content="Mako is an always-on AI agent you can talk to. She works on your code and projects around the clock, even with the laptop closed, and turns the events in your email and messages into reminders.">
 <meta property="og:title" content="Mako">
-<meta property="og:description" content="Mako is a voice assistant you can simply talk to. Try the early preview: tap, speak, pause, and she answers out loud.">
+<meta property="og:description" content="Mako is an always-on AI agent you can talk to. She works on your code and projects around the clock, even with the laptop closed, and turns the events in your email and messages into reminders.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 14c4-1 7-5 9-11 1 4 2 7 4 9l7-2-3 4 3 4-7-2c-3 2-8 2-13-2z' fill='%236a4cff'/%3E%3C/svg%3E">
@@ -18,7 +18,7 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 14c4-1 7-5 9-11 1 4 2 7 4 9l7-2-3 4 3 4-7-2c-3 2-8 2-13-2z" fill="currentColor"/></svg>Mako</a>
-    <nav class="links"><a href="#try">Demo</a><a href="#how">How it works</a><a href="#meet">Meet Mako</a><a href="mission.html">Mission</a></nav>
+    <nav class="links"><a href="#try">Demo</a><a href="#jobs">What she does</a><a href="#how">How it works</a><a href="mission.html">Mission</a></nav>
     <span class="sp"></span>
     <a class="btn pri" href="#try" data-talk>Try the demo</a>
   </div>
@@ -26,14 +26,14 @@
 
 <section class="hero" id="top">
   <div class="wrap">
-    <h1><span class="w" style="--n:0">A</span> <span class="w" style="--n:1">voice</span> <span class="w" style="--n:2">assistant</span> <span class="w" style="--n:3">you</span> <span class="w" style="--n:4">can</span> <span class="w" style="--n:5">simply</span> <span class="w" style="--n:6">talk</span> <span class="w" style="--n:7">to.</span></h1>
+    <h1><span class="w" style="--n:0">The</span> <span class="w" style="--n:1">assistant</span> <span class="w" style="--n:2">that</span> <span class="w" style="--n:3">keeps</span> <span class="w" style="--n:4">working</span> <span class="w" style="--n:5">when</span> <span class="w" style="--n:6">you</span> <span class="w" style="--n:7">don't.</span></h1>
     <div>
-      <p class="lede rise" style="--n:3">Mako is still being built. This is a working preview of the part that matters most: talking to her. Tap, speak, pause, and she answers out loud.</p>
+      <p class="lede rise" style="--n:3">Mako is an always-on AI agent. She works on your code and projects around the clock, even with the laptop closed, and turns the events in your email and messages into reminders. She's still being built, so this preview lets you try the part you'll use most: talking to her.</p>
       <div class="act rise" style="--n:4">
         <a class="btn pri" href="#try" data-talk><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Try the demo</a>
-        <a class="btn ghost" href="mission.html">Read our goals</a>
+        <a class="btn ghost" href="mission.html">Read our mission</a>
       </div>
-      <p class="status rise" style="--n:5"><span class="pulse"></span>Early preview. Voice works best in Chrome.</p>
+      <p class="status rise" style="--n:5"><span class="pulse"></span>Early preview: voice only. Works best in Chrome.</p>
     </div>
   </div>
 </section>
@@ -62,8 +62,8 @@
               <li><kbd>Enter</kbd> send typed text</li>
               <li><kbd>?</kbd> show or hide this help</li>
             </ul>
-            <h2>What she can't do</h2>
-            <p>Mako can't see your calendar, email or the live web, and she'll say so.</p>
+            <h2>What she can't do yet</h2>
+            <p>This preview is just the conversation. Mako can't see your computer, code, email, messages or calendar yet, and she'll say so.</p>
           </div>
           <div class="fig" id="fig"><canvas id="orb" aria-label="Mako's voice activity. Tap to talk."></canvas></div>
           <div class="live" id="live" aria-live="polite"></div>
@@ -104,10 +104,39 @@
   </div>
 </section>
 
+<section class="sec" id="jobs">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Two jobs, done around the clock.</h2>
+      <p class="lede">This is what Mako is being built to do. The preview above is the voice you'll do it all through.</p>
+    </div>
+    <div class="jobs">
+      <article class="job reveal">
+        <h3>Works on your projects, even with the lid closed</h3>
+        <p>She reads your code like a teammate: runs the tests, tracks down what broke, fixes it and opens the change for you to review. When you're at the computer and say so, she can drive it too.</p>
+        <div class="mock log" aria-label="Illustration: Mako's overnight work log">
+          <div class="mhead"><span>Last night, while your laptop was closed</span></div>
+          <ol><li class="stag" style="--n:0"><time>01:12</time><span>Pulled the latest changes on <b>checkout-web</b></span></li><li class="stag" style="--n:1"><time>01:14</time><span>Ran 248 tests: 2 failing in <b>cart/totals</b></span></li><li class="stag" style="--n:2"><time>01:31</time><span>Found it: tax was rounded before the discount</span></li><li class="stag" style="--n:3"><time>01:40</time><span>Fixed it and added a test for the edge case</span></li><li class="stag" style="--n:4"><time>01:42</time><span>Opened a pull request for you to review</span></li><li class="stag" style="--n:5"><time>06:30</time><span>Waiting for your OK before merging<span class="caret"></span></span></li></ol>
+        </div>
+      </article>
+      <article class="job reveal">
+        <h3>Turns every invite into a reminder</h3>
+        <p>She scans your email and messages for anything with a time and a place, adds it to your reminders, and tells you when two things clash.</p>
+        <div class="mock inbox" aria-label="Illustration: messages turned into reminders">
+          <ul class="src"><li class="stag" style="--n:0"><b>Email from Priya</b><span>Are you free for <mark>lunch Friday at 1</mark>? My treat.</span></li><li class="stag" style="--n:1"><b>Message from Sam</b><span>heads up, <mark>standup moved to 9:30 tomorrow</mark></span></li><li class="stag" style="--n:2"><b>Email from Lakeside Dental</b><span>Reminder: your appointment is <mark>Thursday at 4:15 PM</mark>.</span></li></ul>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+          <ul class="rem"><li class="stag pop" style="--n:4"><span class="when"><b>Fri</b>1:00 PM</span><span class="what">Lunch with Priya</span></li><li class="stag pop" style="--n:5"><span class="when"><b>Tomorrow</b>9:30 AM</span><span class="what">Standup, moved from 9:00<em>Clashes with design review</em></span></li><li class="stag pop" style="--n:6"><span class="when"><b>Thu</b>4:15 PM</span><span class="what">Dentist, Lakeside Dental</span></li></ul>
+        </div>
+      </article>
+    </div>
+    <p class="small reveal">Illustrations of the finished product, with sample data. Neither is in the preview yet.</p>
+  </div>
+</section>
+
 <section class="sec blue" id="how">
   <div class="wrap reveal">
     <div class="head">
-      <h2>Built around the pause, not the button.</h2>
+      <h2>Talking to her is built around the pause.</h2>
       <p class="lede">Most voice tools wait for you to finish, then wait for the whole answer, then read it out. Mako overlaps those steps so a turn feels like conversation.</p>
     </div>
     <div class="tl">
@@ -130,24 +159,24 @@
 <section class="sec" id="meet">
   <div class="wrap meet">
     <div class="reveal">
-      <h2>She talks like a person, because she's written to.</h2>
-      <p class="lede" style="margin-top:14px">Mako has a personality, not a script. Short answers when you're speaking, more when you ask for it, and no "Great question!"</p>
+      <h2>A teammate you can talk to, not a dashboard.</h2>
+      <p class="lede" style="margin-top:14px">Mako tells you what she did while you were away, in a sentence or two, and checks with you before anything that matters.</p>
       <div class="traits">
-        <div class="stag" style="--n:0"><b>Warm, a bit dry</b><span>Reacts to what you said before answering it.</span></div>
+        <div class="stag" style="--n:0"><b>Warm, a bit dry</b><span>Talks like a colleague, not a status report.</span></div>
         <div class="stag" style="--n:1"><b>Brief out loud</b><span>One to three sentences when you talk, like a phone call.</span></div>
-        <div class="stag" style="--n:2"><b>Honest about limits</b><span>No calendar, email or live web yet, and she says so.</span></div>
-        <div class="stag" style="--n:3"><b>Hears her name</b><span>"Mako", "Maco" or "Mocha": speech recognition gets it wrong, she doesn't mind.</span></div>
+        <div class="stag" style="--n:2"><b>Asks before anything big</b><span>Merging code, sending messages, deleting things: she checks first.</span></div>
+        <div class="stag" style="--n:3"><b>Hears her name</b><span>"Mako", "Maco" or "Mocha": speech recognition slips, she doesn't mind.</span></div>
       </div>
     </div>
-    <div class="convo reveal" data-play aria-label="Sample conversation">
-      <div class="cap"><span>Sample conversation</span><span>Spoken, not typed</span></div>
-      <div class="msg u">Mako, I've got a job interview tomorrow and I'm freaking out a bit.</div>
-      <div class="msg j"><span class="who">Mako</span>Totally normal, honestly. What's the part you're most worried about, the questions or just walking in?</div>
-      <div class="msg u">The "tell me about yourself" one. I always ramble.</div>
-      <div class="msg j"><span class="who">Mako</span>Right, so let's give it a shape. Where you are now, one thing you're proud of, and why this job is the next step. Want to try it out loud and I'll time you <s>at about ninety sec…</s></div>
+    <div class="convo reveal" data-play aria-label="Sample conversation with the finished product">
+      <div class="cap"><span>Sample conversation, finished product</span><span>Spoken</span></div>
+      <div class="msg u">Morning, Mako. Anything happen overnight?</div>
+      <div class="msg j"><span class="who">Mako</span>A couple of things. The checkout tests were failing, so I fixed the rounding bug and opened a pull request. Want me to <s>merge it once the checks pa…</s></div>
       <div class="cut">You cut in</div>
-      <div class="msg u">Wait, can it be under a minute?</div>
-      <div class="msg j"><span class="who">Mako</span>Even better. Go for it, I'm listening.</div>
+      <div class="msg u">Not yet, I'll look after coffee.</div>
+      <div class="msg j"><span class="who">Mako</span>Got it, I'll hold it. Also, Priya asked about lunch Friday at one, so that's in your reminders.</div>
+      <div class="msg u">Perfect. Anything clash today?</div>
+      <div class="msg j"><span class="who">Mako</span>Just one: standup moved to nine thirty, same time as design review. Want me to ask Sam to shift it?</div>
     </div>
   </div>
 </section>
@@ -155,16 +184,16 @@
 <section class="sec">
   <div class="wrap reveal">
     <div class="head">
-      <h2>Things to try first.</h2>
-      <p class="lede">Each one goes straight into the demo above. Ask it out loud instead to hear how quickly she picks up.</p>
+      <h2>Things to try in the preview.</h2>
+      <p class="lede">She can't touch your computer or inbox yet, but you can talk anything through with her. Each one goes straight into the demo.</p>
     </div>
     <div class="asks">
-      <button type="button" class="ask" data-ask="I've got four hours free this afternoon. Help me plan it.">I've got four hours free this afternoon. Help me plan it. <span>Plan</span></button>
-      <button type="button" class="ask" data-ask="Explain how noise-cancelling headphones work, simply.">Explain how noise-cancelling headphones work, simply. <span>Explain</span></button>
-      <button type="button" class="ask" data-ask="Help me say no to a meeting without sounding rude.">Help me say no to a meeting without sounding rude. <span>Write</span></button>
-      <button type="button" class="ask" data-ask="Quiz me on world capitals, one at a time.">Quiz me on world capitals, one at a time. <span>Practise</span></button>
-      <button type="button" class="ask" data-ask="What's a good dinner I can make in twenty minutes?">What's a good dinner I can make in twenty minutes? <span>Cook</span></button>
-      <button type="button" class="ask" data-ask="I can't decide between two job offers. Talk it through with me.">I can't decide between two job offers. Talk it through with me. <span>Think</span></button>
+      <button type="button" class="ask" data-ask="What will you be able to do when you're finished?">What will you be able to do when you're finished? <span>About</span></button>
+      <button type="button" class="ask" data-ask="Help me plan what to build this weekend.">Help me plan what to build this weekend. <span>Plan</span></button>
+      <button type="button" class="ask" data-ask="Explain what a pull request is, simply.">Explain what a pull request is, simply. <span>Explain</span></button>
+      <button type="button" class="ask" data-ask="Draft a reply accepting a meeting on Thursday at 2.">Draft a reply accepting a meeting on Thursday at 2. <span>Write</span></button>
+      <button type="button" class="ask" data-ask="What should an AI agent always ask me before doing?">What should an AI agent always ask me before doing? <span>Think</span></button>
+      <button type="button" class="ask" data-ask="Help me turn this week into a plan.">Help me turn this week into a plan. <span>Plan</span></button>
     </div>
   </div>
 </section>
@@ -172,15 +201,15 @@
 <section class="sec" id="going">
   <div class="wrap reveal">
     <div class="head">
-      <h2>The demo is the first piece.</h2>
-      <p class="lede">Here's what Mako is being built toward. They're goals, not promises.</p>
+      <h2>The voice is the first piece.</h2>
+      <p class="lede">Here's what comes next. They're goals, not promises.</p>
     </div>
     <div class="goals">
-      <div class="goal stag" style="--n:0"><span class="tag"><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="bg" cx="9" cy="9" r="7"/><circle class="p" cx="9" cy="9" r="7" style="stroke-dashoffset:17.6"/></svg>Building</span><h3>Replies that start in under 300 milliseconds</h3><p>Fast enough that you never wonder whether she heard you.</p></div>
-      <div class="goal stag" style="--n:1"><span class="tag"><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="bg" cx="9" cy="9" r="7"/><circle class="p" cx="9" cy="9" r="7" style="stroke-dashoffset:30.8"/></svg>Next</span><h3>Memory you can read, edit and erase</h3><p>She remembers what matters, and you can see exactly what that is.</p></div>
-      <div class="goal stag" style="--n:2"><span class="tag"><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="bg" cx="9" cy="9" r="7"/><circle class="p" cx="9" cy="9" r="7" style="stroke-dashoffset:39.6"/></svg>Later</span><h3>On your phone, even offline</h3><p>A private voice that works on the train, in the kitchen, anywhere.</p></div>
+      <div class="goal stag" style="--n:0"><span class="tag"><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="bg" cx="9" cy="9" r="7"/><circle class="p" cx="9" cy="9" r="7" style="stroke-dashoffset:19.8"/></svg>Building</span><h3>Keeps working with the lid closed</h3><p>Your projects carry on in a secure workspace while your computer sleeps.</p></div>
+      <div class="goal stag" style="--n:1"><span class="tag"><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="bg" cx="9" cy="9" r="7"/><circle class="p" cx="9" cy="9" r="7" style="stroke-dashoffset:28.6"/></svg>Next</span><h3>Every invite becomes a reminder</h3><p>Email and messages, scanned for events and meetings, with clashes flagged.</p></div>
+      <div class="goal stag" style="--n:2"><span class="tag"><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="bg" cx="9" cy="9" r="7"/><circle class="p" cx="9" cy="9" r="7" style="stroke-dashoffset:19.8"/></svg>Building</span><h3>Always asks before anything big</h3><p>Merging, sending, deleting or spending waits for your OK.</p></div>
     </div>
-    <a class="more" href="mission.html">Read all our goals</a>
+    <a class="more" href="mission.html">Read our mission</a>
   </div>
 </section>
 
@@ -205,7 +234,7 @@ const $=id=>document.getElementById(id);
 const log=$('log'),q=$('q'),go=$('go'),mic=$('mic'),spk=$('spk'),stateEl=$('state'),cv=$('orb'),fig=$('fig'),talk=$('talk'),talkLbl=$('talkLbl'),halt=$('halt'),liveEl=$('live'),hint=$('hint'),convoEl=$('convo'),voiceSel=$('voice'),speedSel=$('speed'),banner=$('banner');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SELF_URL=window.claude&&window.claude.use?'https://claude.ai/artifact/KA73AYchzceDzN1AFcya6T':location.href.split('#')[0];
-const PERSONA="You are Mako, the person's personal assistant: a warm, quick, grounded woman in her late twenties with a dry, playful sense of humour. You talk like a real human friend who happens to be brilliant at getting things done, never like a customer-service script or an AI. Use everyday contractions and casual phrasing (yeah, right, honestly, fair enough, no worries), react naturally to what they say before answering, vary your sentence length, and get straight to the point. Never open with filler like 'Certainly', 'Great question', 'Of course' or 'As an AI', and never say you are an AI or language model unless asked directly. You are an original character, not any assistant from films or comics, and never quote them. Speak in plain conversational sentences suited to being read aloud: no markdown, no bullet symbols, no headings, no emoji. Keep answers under 110 words unless the person asks for more detail. Never use gendered forms of address (no sir, madam, miss); you may call the person by name if they give it. If you lack live data (weather, news, their calendar), say so briefly and offer what you can.";
+const PERSONA="You are Mako, the person's personal assistant: a warm, quick, grounded woman in her late twenties with a dry, playful sense of humour. You talk like a real human friend who happens to be brilliant at getting things done, never like a customer-service script or an AI. Use everyday contractions and casual phrasing (yeah, right, honestly, fair enough, no worries), react naturally to what they say before answering, vary your sentence length, and get straight to the point. Never open with filler like 'Certainly', 'Great question', 'Of course' or 'As an AI', and never say you are an AI or language model unless asked directly. You are an original character, not any assistant from films or comics, and never quote them. Speak in plain conversational sentences suited to being read aloud: no markdown, no bullet symbols, no headings, no emoji. Keep answers under 110 words unless the person asks for more detail. Never use gendered forms of address (no sir, madam, miss); you may call the person by name if they give it. If you lack live data (weather, news, their calendar), say so briefly and offer what you can. What Mako is: an always-on agent being built to do two jobs. First, work on the person's code and projects around the clock, even when their computer is closed: inspecting code, running tests, fixing problems and opening changes for them to review, and operating their computer when they allow it. Second, act as their event planner: scan their email and messages for upcoming events and meetings and add them to their reminders, flagging clashes. Mako always asks before anything big, like merging code, sending messages or deleting things. This is an early voice preview: right now you cannot see or touch their computer, code, files, email, messages, calendar or reminders. If they ask you to do any of that, say plainly that it's coming in the full version and help another way, such as planning, drafting or explaining. Never pretend you did it.";
 const VOICE_NOTE=" The person is talking to you by voice and your reply will be read aloud, so talk exactly like a person on a phone call: open with a short natural first sentence (a quick reaction or the direct answer) so you can start speaking at once, then usually one or two more short sentences, contractions, natural rhythm, and no reading out lists or long explanations unless asked. Ask a quick follow-up only when it genuinely helps. Their words come from speech recognition and may contain small mistakes; infer what they meant. Your name is Mako; speech recognition may write it as Maco, Macko, Mako's, Mocha, Mago or Marco when they are addressing you.";
 // timings for listening (ms)
 const PAUSE_MS=650, PARTIAL_PAUSE_MS=1100, NOSPEECH_LOOP_MS=9000, NOSPEECH_MS=20000, WAIT_MS=120000;
@@ -262,7 +291,7 @@ const hr=new Date().getHours();
 const GREET=`Good ${hr>=5&&hr<12?'morning':hr>=12&&hr<18?'afternoon':'evening'}. Mako here. What's on your mind?`;
 const greetEl=add('mako',GREET);
 
-const CHIPS=['Plan my day in three steps','Explain black holes simply','Help me reply to a tricky text','Tell me something interesting'];
+const CHIPS=['What will you be able to do?','Plan my week in three steps','Explain a pull request simply','Help me reply to a meeting invite'];
 document.querySelectorAll('[data-ask]').forEach(b=>b.addEventListener('click',()=>{$('demo').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});ask(b.dataset.ask)}));
 document.querySelectorAll('[data-talk]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();$('demo').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});if(dict&&mode!=='listening')listen();else if(!dict)q.focus()}));
 $('chips').innerHTML=CHIPS.map(c=>`<button type="button" class="chip">${esc(c)}</button>`).join('');

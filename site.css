@@ -308,3 +308,38 @@ body{background:var(--bg)}
 .wavefield canvas{position:absolute;inset:0;width:100%;height:100%}
 .demo-band{position:relative}
 @media(max-width:600px){.wavefield{height:220px}}
+
+/* two jobs: illustrated mock-ups of the finished product */
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.job{border:1px solid var(--line);border-radius:16px;background:var(--raise);padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:12px}
+.job h3{font-size:clamp(19px,1.8vw,22px);letter-spacing:-.02em;line-height:1.2}
+.job>p{color:var(--mute);font-size:15.5px}
+.mock{margin-top:auto;border:1px solid var(--line-strong);border-radius:12px;background:var(--bg);overflow:hidden}
+.mhead{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--faint)}
+.mhead::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease-in-out infinite}
+.log ol{list-style:none;margin:0;padding:10px 0}
+.log li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:6px 14px;font-size:14px}
+.log time{font:12.5px "DM Mono",ui-monospace,monospace;color:var(--faint);padding-top:2px;white-space:nowrap}
+.log li b{font-weight:500;color:var(--accent-ink)}
+.log li:last-child{color:var(--accent-ink);font-weight:500}
+.caret{display:inline-block;width:7px;height:1.05em;margin-left:4px;vertical-align:-2px;background:var(--accent);animation:caret 1.05s step-end infinite}
+@keyframes caret{50%{opacity:0}}
+.inbox{display:grid;padding:12px;gap:8px}
+.inbox ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.src li{display:grid;gap:2px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.src b{font-weight:500;font-size:12.5px;color:var(--faint)}
+.src mark{background:linear-gradient(var(--accent-soft),var(--accent-soft)) 0 0/100% 100% no-repeat;color:var(--accent-ink);border-radius:3px;padding:0 2px;transition:background-size .7s var(--ease) .5s}
+.reveal.pre .src mark{background-size:0 100%}
+.arrow{justify-self:center;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.arrow svg{width:16px;height:16px}
+.rem li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--accent-soft);font-size:14px}
+.when{display:grid;font:12.5px "DM Mono",ui-monospace,monospace;color:var(--accent-ink);white-space:nowrap;min-width:5.5em}
+.when b{font:500 13px "Mona Sans",system-ui,sans-serif;color:var(--ink)}
+.what{font-weight:500}
+.what em{display:block;font-style:normal;font-weight:400;font-size:13px;color:var(--bad)}
+.reveal .pop{transition:opacity .5s var(--ease),transform .5s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--n,0) * 160ms + 200ms)}
+.reveal.pre .pop{opacity:0;transform:scale(.92) translateY(6px)}
+.log li.stag{transition-delay:calc(var(--n,0) * 260ms + 150ms)}
+@media(max-width:900px){.jobs{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.reveal.pre .pop{opacity:1;transform:none}.reveal.pre .src mark{background-size:100% 100%}}
+.mhero .act{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
