@@ -304,7 +304,7 @@ body{background:var(--bg)}
 
 /* hero dot field: a live voice waveform drawn in askrema-style dots */
 :root{--dot:#e2dcfa}
-.wavefield{position:relative;height:clamp(300px,48vh,500px);margin-top:clamp(0px,1vw,12px)}
+.wavefield{position:relative;height:clamp(280px,46vh,470px);margin-block:clamp(4px,1vw,12px) clamp(16px,3vw,40px)}
 .wavefield canvas{position:absolute;inset:0;width:100%;height:100%}
-.demo-band{position:relative;margin-top:calc(-1 * clamp(70px,9vh,110px))}
-@media(max-width:600px){.wavefield{height:240px}.demo-band{margin-top:-48px}}
+.demo-band{position:relative}
+@media(max-width:600px){.wavefield{height:220px}}

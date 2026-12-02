@@ -62,7 +62,7 @@
     const css = getComputedStyle(document.documentElement);
     const ACC = css.getPropertyValue("--accent").trim() || "#6a4cff";
     const DOT = css.getPropertyValue("--dot").trim() || "#e2dcfa";
-    let W = 0, H = 0, gap = 14, cols = 0, rows = 0, level = 0.5, target = 0.5;
+    let W = 0, H = 0, gap = 14, cols = 0, rows = 0, level = 0.62, target = 0.62;
     let mx = -1e4, my = -1e4, onScreen = true;
     const t0 = performance.now();
 
@@ -71,24 +71,29 @@
       W = r.width; H = r.height;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      gap = W < 600 ? 12 : 15;
+      gap = W < 600 ? 7 : 8;
       cols = Math.max(8, Math.floor(W / gap)); rows = Math.max(5, Math.floor(H / gap));
       if (reduce) draw(4000);
     }
 
+    // dots are drawn in batches (one path per colour and brightness step) so thousands stay smooth
+    const STEPS = 8;
     function draw(now) {
       const t = (now - t0) / 1000;
-      level += (target - level) * 0.04;
+      level += (target - level) * 0.05;
       ctx.clearRect(0, 0, W, H);
+      const litP = Array.from({ length: STEPS }, () => new Path2D());
+      const dimP = Array.from({ length: STEPS }, () => new Path2D());
       const ox = (W - (cols - 1) * gap) / 2, oy = (H - (rows - 1) * gap) / 2;
       const cx = (cols - 1) / 2, cy = (rows - 1) / 2, maxd = Math.hypot(cx, cy * 1.6) || 1;
       for (let i = 0; i < cols; i++) {
         const u = i / (cols - 1);
-        const env = Math.max(0, 1 - ((u - 0.5) / 0.36) ** 2) ** 1.15;   // the wave lives in the middle, quiet toward the edges
+        const env = Math.max(0, 1 - ((u - 0.5) / 0.36) ** 2) ** 1.15;   // the wave lives in the middle
         const amp = env * level *
-          (0.55 + 0.45 * Math.sin(i * 0.31 - t * 3.0)) *                // the travelling wave
-          (0.65 + 0.35 * Math.sin(i * 0.11 + t * 1.6)) *                // slower swell, like phrasing
-          (0.82 + 0.18 * Math.sin(i * 0.93 + t * 6.2));                 // syllable flicker
+          (0.55 + 0.45 * Math.sin(u * 52 - t * 4.6)) *                  // the travelling wave
+          (0.62 + 0.38 * Math.sin(u * 17 + t * 2.3)) *                  // slower swell, like phrasing
+          (0.78 + 0.22 * Math.sin(u * 140 + t * 9.5)) *                 // syllable flicker
+          (0.86 + 0.14 * Math.sin(u * 310 - t * 13));                   // fine texture
         const half = amp * rows / 2;
         for (let j = 0; j < rows; j++) {
           const x = ox + i * gap, y = oy + j * gap;
@@ -96,15 +101,21 @@
           const pop = Math.min(1, Math.max(0, (t - d * 0.9) / 0.3));   // askrema su-pop: centre first
           if (pop <= 0) continue;
           const grow = pop < 1 ? 1 + 0.6 * Math.sin(pop * Math.PI) * (1 - pop) : 1;
-          const dy = Math.abs(j - cy), lit = dy <= half;
-          const ripple = 0.5 + 0.5 * Math.sin(t * 2.6 - d * 14);       // askrema su-wave: soft rings outward
-          let r = lit ? 2.5 : 1.4;
+          const dy = Math.abs(j - cy), on = dy <= half;
+          const ripple = 0.5 + 0.5 * Math.sin(t * 3.2 - d * 16);       // askrema su-wave: soft rings outward
+          let r = on ? 1.45 : 0.8;
           const pd = Math.hypot(x - mx, y - my);
-          if (pd < 80) r *= 1 + (1 - pd / 80) * 0.9;
-          ctx.globalAlpha = (lit ? 0.35 + 0.65 * Math.min(1, half - dy + 0.4) : 0.4 + 0.45 * ripple) * pop;
-          ctx.fillStyle = lit ? ACC : DOT;
-          ctx.beginPath(); ctx.arc(x, y, r * pop * grow, 0, 6.2832); ctx.fill();
+          if (pd < 80) r *= 1 + (1 - pd / 80) * 1.1;
+          const a = (on ? 0.35 + 0.65 * Math.min(1, (half - dy) / 3 + 0.4) : 0.35 + 0.5 * ripple) * pop;
+          const k = Math.min(STEPS - 1, Math.floor(a * STEPS));
+          const p = (on ? litP : dimP)[k], rr = r * pop * grow;
+          p.moveTo(x + rr, y); p.arc(x, y, rr, 0, 6.2832);
         }
+      }
+      for (let k = 0; k < STEPS; k++) {
+        ctx.globalAlpha = (k + 0.5) / STEPS;
+        ctx.fillStyle = DOT; ctx.fill(dimP[k]);
+        ctx.fillStyle = ACC; ctx.fill(litP[k]);
       }
       ctx.globalAlpha = 1;
     }
@@ -121,7 +132,7 @@
       // follow the demo: louder while Mako listens, loudest while she speaks
       const st = document.getElementById("state");
       if (st) {
-        const follow = () => { const s = st.textContent || ""; target = /^Speaking/.test(s) ? 0.95 : /^Listening/.test(s) ? 0.7 : /^Thinking/.test(s) ? 0.6 : 0.5; };
+        const follow = () => { const s = st.textContent || ""; target = /^Speaking/.test(s) ? 0.95 : /^Listening/.test(s) ? 0.8 : /^Thinking/.test(s) ? 0.72 : 0.62; };
         const mo = new MutationObserver(follow); mo.observe(st, { childList: true, characterData: true, subtree: true }); follow();
       }
     }
